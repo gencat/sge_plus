@@ -215,7 +215,7 @@ ca:
         admin:
           candidacy_sent_to_technical_validation:
             email_intro: La candidatura "%{resource_title}" s'ha enviat a validació tècnica. Comprova-ho a través del <a href="%{admin_candidacy_url}">taulell d'administració</a>
-            email_outro: Has rebut aquesta notificació perquè admnistres la plataforma.
+            email_outro: Has rebut aquesta notificació perquè administres la plataforma.
             email_subject: La candidatura %{resource_title} ha sol·licitat validació tècnica.
             notification_title: La candidatura "%{resource_title}" s'ha enviat a validació tècnica. Comprova-ho a través del <a href="%{admin_candidacy_path}">taulell d'administració</a>
         candidacy_extended:
@@ -225,12 +225,12 @@ ca:
           notification_title: El termini de recollida de signatures per a la candidatura <a href="%{resource_path}">%{resource_title}</a> s'ha ampliat.
         candidacy_sent_to_technical_validation:
           email_intro: La candidatura "%{resource_title}" s'ha enviat a validació tècnica. Comprova-ho a través del <a href="%{admin_candidacy_url}">taulell d'administració</a>
-          email_outro: Has rebut aquesta notificació perquè admnistres la plataforma.
+          email_outro: Has rebut aquesta notificació perquè administres la plataforma.
           email_subject: La candidatura %{resource_title} ha sol·licitat validació tècnica.
           notification_title: La candidatura "%{resource_title}" s'ha enviat a validació tècnica. Comprova-ho a través del <a href="%{admin_candidacy_path}">taulell d'administració</a>
       support_threshold_reached:
         email_intro: La candidatura %{resource_title} ha arribat al llindar de signatures
-        email_outro: Has rebut aquesta notificació perquè admnistres la plataforma.
+        email_outro: Has rebut aquesta notificació perquè administres la plataforma.
         email_subject: Llindar de signatures aconseguit
         notification_title: La candidatura <a href="%{resource_path}">%{resource_title}</a> ha arribat al llindar de signatures
     gamification:

@@ -220,8 +220,8 @@ es:
             notification_title: La candidatura "%{resource_title}" ha sido enviada a validación técnica. Compruébalo a través del <a href="%{admin_candidacy_path}"> panel de administración</a>
         candidacy_extended:
           email_intro: '¡El plazo de finalización de la candidatura %{resource_title} se ha ampliado!'
-          email_outro: Has recibido esta notificación porque está siguiendo la iniciactiva "%{resource_title}". Puedes dejar de recibir notificaciones siguiendo el enlace anterior.
-          email_subject: '¡Ampliado el términio de recogida de firmas para esta candidatura!'
+          email_outro: Has recibido esta notificación porque estás siguiendo la candidatura "%{resource_title}". Puedes dejar de recibir notificaciones siguiendo el enlace anterior.
+          email_subject: '¡Ampliado el término de recogida de firmas para esta candidatura!'
           notification_title: El plazo de recogida de firmas para la candidatura <a href="%{resource_path}">%{resource_title}</a> se ha ampliado.
         candidacy_sent_to_technical_validation:
           email_intro: La candidatura "%{resource_title}" ha sido enviada a la validación técnica. Compruébala en <a href="%{admin_candidacy_url}">el panel de administración</a>
