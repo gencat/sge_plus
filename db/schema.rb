@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_09_08_094510) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_03_112018) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "ltree"
   enable_extension "pg_trgm"
@@ -101,7 +101,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_09_08_094510) do
 
   create_table "decidim_action_logs", force: :cascade do |t|
     t.bigint "decidim_organization_id", null: false
-    t.bigint "user_id", null: false
+    t.bigint "user_id"
     t.bigint "decidim_component_id"
     t.string "resource_type", null: false
     t.bigint "resource_id", null: false
@@ -115,7 +115,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_09_08_094510) do
     t.string "visibility", default: "admin-only"
     t.integer "decidim_scope_id"
     t.integer "decidim_area_id"
-    t.string "user_type", default: "Decidim::User", null: false
+    t.string "user_type", default: "Decidim::User"
     t.index ["created_at"], name: "index_decidim_action_logs_on_created_at"
     t.index ["decidim_area_id"], name: "index_decidim_action_logs_on_decidim_area_id"
     t.index ["decidim_component_id"], name: "index_action_logs_on_component_id"
@@ -323,6 +323,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_09_08_094510) do
     t.datetime "granted_at", precision: nil
     t.jsonb "verification_metadata", default: {}
     t.string "verification_attachment"
+    t.integer "failed_attempts", default: 0, null: false
+    t.datetime "locked_at"
     t.index ["decidim_user_id", "name"], name: "index_decidim_authorizations_on_decidim_user_id_and_name", unique: true
     t.index ["decidim_user_id"], name: "index_decidim_authorizations_on_decidim_user_id"
     t.index ["unique_id"], name: "index_decidim_authorizations_on_unique_id"
@@ -1536,6 +1538,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_09_08_094510) do
   end
 
   create_table "decidim_signature_collection_candidacies_types", force: :cascade do |t|
+    t.jsonb "title", null: false
     t.jsonb "description", null: false
     t.integer "decidim_organization_id"
     t.datetime "created_at", precision: nil, null: false
@@ -1559,7 +1562,6 @@ ActiveRecord::Schema[7.2].define(version: 2026_09_08_094510) do
     t.datetime "signature_period_end"
     t.boolean "published", default: true
     t.integer "minimum_signing_age"
-    t.jsonb "title", null: false
     t.string "elections", default: "parliament_of_catalonia", null: false
     t.index ["decidim_organization_id"], name: "index_decidim_candidacy_types_on_decidim_organization_id"
   end

@@ -4,7 +4,7 @@ source "https://rubygems.org"
 
 ruby RUBY_VERSION
 
-DECIDIM_VERSION = "0.31.7"
+DECIDIM_VERSION = "0.31.9"
 
 gem "decidim", DECIDIM_VERSION
 gem "decidim-core", DECIDIM_VERSION
@@ -15,6 +15,7 @@ gem "decidim-signature_collection", path: "./decidim-signature_collection"
 # gem "decidim-templates", DECIDIM_VERSION
 
 gem "decidim-cdtb", "~> 0.5.5"
+gem "decidim-idcat_mobil", "~> 0.9.0"
 
 gem "bootsnap", "~> 1.7"
 gem "puma", ">= 6.3.1"
