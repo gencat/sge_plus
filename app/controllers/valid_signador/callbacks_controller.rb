@@ -7,8 +7,10 @@ module ValidSignador
     skip_before_action :verify_authenticity_token, only: [:create]
 
     # Receives the signed document from Signador service
+    # rubocop:disable Decidim/EnforcePermissionTo, Decidim/OrganizationScopedFinder -- external Signador callback, authorized by the secret signador token
     def create
       vote = Decidim::SignatureCollection::CandidaciesVote.find_by(signador_token: params[:token_id])
+      # rubocop:enable Decidim/EnforcePermissionTo, Decidim/OrganizationScopedFinder
 
       if vote.present?
         token = vote.signador_token

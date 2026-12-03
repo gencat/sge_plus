@@ -13,6 +13,8 @@ module Decidim
                              ::Decidim::SignatureCollection::Permissions,
                              ::Decidim::Admin::Permissions)
 
+        private
+
         def permissions_context
           super.merge(
             current_participatory_space: try(:current_participatory_space)

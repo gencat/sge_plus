@@ -17,11 +17,11 @@ module Decidim
                              ::Decidim::SignatureCollection::Permissions,
                              ::Decidim::Admin::Permissions)
 
+        private
+
         def permission_class_chain
           ::Decidim.permissions_registry.chain_for(::Decidim::SignatureCollection::Admin::CandidaciesTypesPermissionsController)
         end
-
-        private
 
         def set_controller_breadcrumb
           controller_breadcrumb_items.append(

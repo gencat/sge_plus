@@ -62,7 +62,7 @@ module Decidim
       end
 
       def candidacy
-        @candidacy ||= Decidim::SignatureCollection::Candidacy.find(form.candidacy_id)
+        @candidacy ||= Decidim::SignatureCollection::Candidacy.where(organization: form.current_organization).find(form.candidacy_id)
       end
     end
   end

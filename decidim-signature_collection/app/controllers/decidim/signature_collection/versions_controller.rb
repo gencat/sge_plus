@@ -12,11 +12,11 @@ module Decidim
       include NeedsCandidacy
       include Decidim::ResourceVersionsConcern
 
+      private
+
       def versioned_resource
         current_candidacy
       end
-
-      private
 
       def current_participatory_space_manifest
         @current_participatory_space_manifest ||= Decidim.find_participatory_space_manifest(:candidacies)

@@ -91,7 +91,10 @@ module Decidim
       end
 
       def scoped_type
-        CandidaciesTypeScope.order(:id).find_by(type: form.type, scope: form.scope)
+        CandidaciesTypeScope.joins(:type)
+                            .where(decidim_signature_collection_candidacies_types: { organization: form.current_organization })
+                            .order(:id)
+                            .find_by(type: form.type, scope: form.scope)
       end
 
       def signature_end_date
