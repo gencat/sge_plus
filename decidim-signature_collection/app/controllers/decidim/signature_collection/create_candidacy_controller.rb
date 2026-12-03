@@ -29,6 +29,7 @@ module Decidim
                     only: [:fill_data, :store_data, :promotal_committee, :finish]
       before_action :ensure_candidacy_exists, only: [:promotal_committee, :finish]
 
+      # rubocop:disable Decidim/EnforcePermissionTo -- wizard restricted to signed in users by authenticate_user!; no :create permission is defined for candidacies
       def select_candidacy_type
         @form = form(Decidim::SignatureCollection::SelectCandidacyTypeForm).from_params(params)
 
@@ -82,6 +83,7 @@ module Decidim
         session[:type_id] = nil
         session[:candidacy_id] = nil
       end
+      # rubocop:enable Decidim/EnforcePermissionTo
 
       private
 

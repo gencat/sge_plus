@@ -69,7 +69,7 @@ module Decidim
       private
 
       def membership_request
-        @membership_request ||= CandidaciesCommitteeMember.where(candidacy: current_participatory_space).find(params[:id])
+        @membership_request ||= current_participatory_space.committee_members.find(params[:id])
       end
     end
   end

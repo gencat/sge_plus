@@ -9,6 +9,8 @@ module Decidim
       class CandidacyShareTokensController < Decidim::Admin::ShareTokensController
         include CandidacyAdmin
 
+        private
+
         def resource
           current_candidacy
         end
