@@ -85,7 +85,11 @@ Rails.application.configure do
   config.log_level = ENV.fetch("RAILS_LOG_LEVEL", "info")
 
   # Memcached (ElastiCache on AWS). Dalli 5 needs memcached 1.6+.
-  config.cache_store = :mem_cache_store, ENV.fetch("MEMCACHE_URL")
+  # ElastiCache Serverless only accepts TLS: set MEMCACHE_SSL=true there.
+  # set_params makes the connection verify the server certificate.
+  memcache_options = {}
+  memcache_options[:ssl_context] = OpenSSL::SSL::SSLContext.new.tap(&:set_params) if ENV["MEMCACHE_SSL"] == "true"
+  config.cache_store = :mem_cache_store, ENV.fetch("MEMCACHE_URL"), memcache_options
 
   # Use a real queuing backend for Active Job (and separate queues per environment).
   config.active_job.queue_adapter = :solid_queue
