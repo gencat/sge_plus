@@ -73,12 +73,15 @@ end
 
 if Decidim.module_installed? :signature_collection
   Decidim::SignatureCollection.configure do |config|
-    config.minimum_committee_members = ENV["DECIDIM_SIGNATURE_COLLECTION_MINIMUM_COMMITTEE_MEMBERS"].presence || 0
-    config.default_components = ENV["DECIDIM_SIGNATURE_COLLECTION_DEFAULT_COMPONENTS"] if ENV["DECIDIM_SIGNATURE_COLLECTION_DEFAULT_COMPONENTS"].present?
-    config.first_notification_percentage = ENV["DECIDIM_SIGNATURE_COLLECTION_FIRST_NOTIFICATION_PERCENTAGE"].presence || 33
-    config.second_notification_percentage = ENV["DECIDIM_SIGNATURE_COLLECTION_SECOND_NOTIFICATION_PERCENTAGE"].presence || 66
-    config.stats_cache_expiration_time = ENV["DECIDIM_SIGNATURE_COLLECTION_STATS_CACHE_EXPIRATION_TIME"].to_i.minutes
-    config.max_time_in_validating_state = ENV["DECIDIM_SIGNATURE_COLLECTION_MAX_TIME_IN_VALIDATING_STATE"].to_i.days
+    # Unset variables keep the module defaults (lib/decidim/signature_collection.rb).
+    setting = ->(name) { ENV.fetch("DECIDIM_SIGNATURE_COLLECTION_#{name}", nil).presence }
+    config.minimum_committee_members = setting["MINIMUM_COMMITTEE_MEMBERS"].to_i if setting["MINIMUM_COMMITTEE_MEMBERS"]
+    # Comma-separated component names, e.g. "pages,meetings".
+    config.default_components = setting["DEFAULT_COMPONENTS"].split(",").map { |name| name.strip.to_sym } if setting["DEFAULT_COMPONENTS"]
+    config.first_notification_percentage = setting["FIRST_NOTIFICATION_PERCENTAGE"].to_i if setting["FIRST_NOTIFICATION_PERCENTAGE"]
+    config.second_notification_percentage = setting["SECOND_NOTIFICATION_PERCENTAGE"].to_i if setting["SECOND_NOTIFICATION_PERCENTAGE"]
+    config.stats_cache_expiration_time = setting["STATS_CACHE_EXPIRATION_TIME"].to_i.minutes if setting["STATS_CACHE_EXPIRATION_TIME"]
+    config.max_time_in_validating_state = setting["MAX_TIME_IN_VALIDATING_STATE"].to_i.days if setting["MAX_TIME_IN_VALIDATING_STATE"]
     config.print_enabled = ENV["DECIDIM_SIGNATURE_COLLECTION_PRINT_ENABLED"].present? unless ENV["DECIDIM_SIGNATURE_COLLECTION_PRINT_ENABLED"] == "auto"
     config.do_not_require_authorization = ENV["DECIDIM_SIGNATURE_COLLECTION_DO_NOT_REQUIRE_AUTHORIZATION"].present?
   end
