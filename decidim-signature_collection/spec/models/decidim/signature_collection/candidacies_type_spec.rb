@@ -11,6 +11,24 @@ module Decidim
         expect(candidacies_type).to be_valid
       end
 
+      describe "#elections" do
+        it "accepts municipal elections" do
+          candidacies_type.elections = :municipal
+
+          expect(candidacies_type).to be_valid
+          expect(candidacies_type).to be_elections_municipal
+        end
+
+        it "has a translation for every election in all the available locales" do
+          described_class.elections.each_key do |election|
+            %w(ca en es).each do |locale|
+              key = "activerecord.attributes.decidim.signature_collection.candidacies_type.elections.#{election}"
+              expect(I18n.exists?(key, locale)).to be(true), "missing #{locale}.#{key}"
+            end
+          end
+        end
+      end
+
       describe "::candidacies" do
         let(:organization) { create(:organization) }
         let(:candidacies_type) { create(:candidacies_type, organization:) }

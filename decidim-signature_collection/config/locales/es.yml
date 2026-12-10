@@ -97,6 +97,7 @@ es:
               congress_and_senate: Congreso y Senado
               european_parliament: Parlamento Europeo
               parliament_of_catalonia: Parlamento de Cataluña
+              municipal: Elecciones municipales
     models:
       decidim/candidacy:
         one: Iniciativa
