@@ -25,6 +25,7 @@ x-app: &app
     RAILS_ENV: ${RAILS_ENV:-production}
     RAILS_LOG_TO_STDOUT: "true"
     STORAGE_PROVIDER: s3
+    DECIDIM_ENABLE_HTML_HEADER_SNIPPETS: "true"
   restart: unless-stopped
 
 services:
