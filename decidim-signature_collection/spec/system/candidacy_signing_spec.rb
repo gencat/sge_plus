@@ -74,7 +74,7 @@ describe "Candidacy signing" do
     context "when the document number has already signed the candidacy" do
       before do
         hash_id = Decidim::SignatureCollection::VoteForm.from_params(candidacy:, document_number:).hash_id
-        create(:candidacy_user_vote, candidacy:, hash_id:)
+        create(:candidacy_user_vote, :signed, candidacy:, hash_id:)
       end
 
       it "does not register the signature" do
