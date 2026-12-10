@@ -83,11 +83,12 @@ module Decidim
 
       protected
 
-      # Private: Checks if there is any existing vote that matches the user's data.
+      # Private: Checks if there is any existing signed vote that matches the user's data.
+      # Unsigned votes come from abandoned signature processes and must not block a new attempt.
       def already_voted?
         return false if hash_id.blank?
 
-        errors.add(:document_number, :taken) if candidacy.votes.exists?(hash_id: hash_id)
+        errors.add(:document_number, :taken) if candidacy.votes.with_xml_signed.exists?(hash_id: hash_id)
       end
 
       def document_number_format

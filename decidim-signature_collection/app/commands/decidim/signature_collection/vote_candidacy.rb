@@ -24,6 +24,7 @@ module Decidim
         vote = nil
 
         Candidacy.transaction do
+          discard_unsigned_votes
           vote = create_vote
         end
 
@@ -41,6 +42,12 @@ module Decidim
       attr_reader :form
 
       delegate :candidacy, to: :form
+
+      # A previous attempt abandoned before Signador called back leaves an unsigned
+      # vote with the same hash_id: it is replaced by the new attempt.
+      def discard_unsigned_votes
+        candidacy.votes.where(hash_id: form.hash_id, encrypted_xml_doc_signed: nil).destroy_all
+      end
 
       def create_vote
         candidacy.votes.create!(
