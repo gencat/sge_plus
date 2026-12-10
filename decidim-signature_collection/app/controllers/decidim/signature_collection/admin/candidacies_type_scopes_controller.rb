@@ -100,7 +100,7 @@ module Decidim
         end
 
         def current_candidacy_type
-          @current_candidacy_type ||= CandidaciesType.find(params[:candidacies_type_id])
+          @current_candidacy_type ||= CandidaciesType.where(organization: current_organization).find(params[:candidacies_type_id])
         end
 
         def candidacy_type_scope_form

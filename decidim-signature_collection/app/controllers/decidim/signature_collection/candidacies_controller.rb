@@ -127,7 +127,7 @@ module Decidim
       def current_participatory_space
         return unless params["slug"]
 
-        @current_participatory_space ||= Candidacy.find(id_from_slug(params[:slug]))
+        @current_participatory_space ||= Candidacy.where(organization: current_organization).find(id_from_slug(params[:slug]))
       end
 
       def current_participatory_space_manifest

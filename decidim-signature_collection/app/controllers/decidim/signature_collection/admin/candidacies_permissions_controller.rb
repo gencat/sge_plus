@@ -17,6 +17,8 @@ module Decidim
                              ::Decidim::SignatureCollection::Permissions,
                              ::Decidim::Admin::Permissions)
 
+        private
+
         def resource
           current_candidacy
         end
