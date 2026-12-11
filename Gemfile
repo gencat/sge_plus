@@ -15,7 +15,7 @@ gem "decidim-signature_collection", path: "./decidim-signature_collection"
 # gem "decidim-templates", DECIDIM_VERSION
 
 gem "decidim-cdtb", "~> 0.5.5"
-gem "decidim-idcat_mobil", "~> 0.9.0"
+gem "decidim-idcat_mobil", git: "https://github.com/gencat/decidim-module-idcat_mobil", branch: "feat/with_certificate"
 
 gem "bootsnap", "~> 1.7"
 gem "puma", ">= 6.3.1"

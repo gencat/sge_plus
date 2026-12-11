@@ -1,3 +1,13 @@
+GIT
+  remote: https://github.com/gencat/decidim-module-idcat_mobil
+  revision: 0c8dfa0a199341ae9bd442009878f204ccaa2c5a
+  branch: feat/with_certificate
+  specs:
+    decidim-idcat_mobil (0.10.0)
+      decidim (>= 0.31.8)
+      decidim-core (>= 0.31.8)
+      omniauth-idcat_mobil (~> 0.7.0)
+
 PATH
   remote: decidim-signature_collection
   specs:
@@ -343,10 +353,6 @@ GEM
       decidim-core (= 0.31.9)
     decidim-generators (0.31.9)
       decidim-core (= 0.31.9)
-    decidim-idcat_mobil (0.9.0)
-      decidim (>= 0.31.8)
-      decidim-core (>= 0.31.8)
-      omniauth-idcat_mobil (~> 0.6.0)
     decidim-meetings (0.31.9)
       decidim-core (= 0.31.9)
       decidim-forms (= 0.31.9)
@@ -636,7 +642,7 @@ GEM
       oauth2 (~> 2.0)
       omniauth (~> 2.0)
       omniauth-oauth2 (~> 1.8)
-    omniauth-idcat_mobil (0.6.0)
+    omniauth-idcat_mobil (0.7.0)
       hashie (>= 5.0.0)
       omniauth (~> 2.1.2)
       omniauth-oauth2 (>= 1.7.2, < 2.0)
@@ -981,7 +987,7 @@ DEPENDENCIES
   decidim-cdtb (~> 0.5.5)
   decidim-core (= 0.31.9)
   decidim-dev (= 0.31.9)
-  decidim-idcat_mobil (~> 0.9.0)
+  decidim-idcat_mobil!
   decidim-signature_collection!
   deface (~> 1.9.0)
   dotenv (~> 3.2.0)
@@ -997,7 +1003,7 @@ DEPENDENCIES
   web-console (~> 4.2)
 
 RUBY VERSION
-   ruby 3.3.11p205
+   ruby 3.3.14p208
 
 BUNDLED WITH
    2.6.8

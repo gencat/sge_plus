@@ -1,4 +1,4 @@
-FROM ruby:3.3.11-trixie
+FROM ruby:3.3.14-trixie
 
 ENV HOME=/var/www
 ENV APP_HOME=$HOME/sge_plus
