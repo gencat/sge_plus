@@ -1,4 +1,4 @@
-FROM ruby:3.3.11-trixie
+FROM ruby:3.3.14-trixie
 
 ENV HOME=/var/www
 ENV APP_HOME=$HOME/sge_plus
@@ -49,7 +49,6 @@ RUN curl -L -o wkhtmltox.deb https://github.com/wkhtmltopdf/packaging/releases/d
     && rm wkhtmltox.deb
 
 # Define volumes
-VOLUME $APP_HOME/storage
 VOLUME $APP_HOME/log
 
 ##############################
@@ -120,6 +119,9 @@ RUN bundle config --without development test \
 # ##############################
 ENV DISABLE_SPRING=1
 RUN RAILS_ENV=production SECRET_KEY_BASE=WHATEVER DATABASE_URL=postgresql://localhost/dummy DOCKER=1 bundle exec rake shakapacker:clobber shakapacker:compile
+# API docs (/api/docs) are static files generated from the GraphQL schema, so
+# they are built into the image: every container that serves them has them.
+RUN RAILS_ENV=production SECRET_KEY_BASE=WHATEVER DATABASE_URL=postgresql://localhost/dummy DOCKER=1 bundle exec rake decidim_api:generate_docs
 
 # make sure nothing gets leacked
 RUN rm .env && touch .env
