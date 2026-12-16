@@ -13,8 +13,9 @@ module Decidim
         let!(:candidacies_settings) { create(:candidacies_settings, organization:) }
 
         before do
+          allow(Decidim::Valid).to receive(:admin_certificate_login_required).and_return(false)
           request.env["decidim.current_organization"] = organization
-          sign_in current_user
+          sign_in current_user, scope: :user
         end
 
         describe "PATCH update" do
