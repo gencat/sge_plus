@@ -28,9 +28,7 @@ module Chrome158StorageResetCompatibility
     raise unless e.message.include?("* is not a valid URL")
 
     execute_cdp("Network.clearBrowserCookies")
-    if origin && clear_all_storage?
-      execute_cdp("Storage.clearDataForOrigin", origin:, storageTypes: "local_storage")
-    end
+    execute_cdp("Storage.clearDataForOrigin", origin:, storageTypes: "local_storage") if origin && clear_all_storage?
   end
 end
 
