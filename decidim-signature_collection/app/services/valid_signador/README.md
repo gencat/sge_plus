@@ -12,15 +12,15 @@ Afegiu les següents variables al fitxer `.env`:
 # Signador configuration (Consorci AOC)
 SIGNADOR_DOMAIN=https://your-domain.cat
 SIGNADOR_API_KEY=your_api_key_from_signador
-SIGNADOR_BASE_URL=https://signador-pre.aoc.cat/signador
+SIGNADOR_BASE_URL=https://signador-pre.aoc.cat
 SIGNADOR_LOGO_URL= # Optional: URL to your logo (max 300x100)
 SIGNADOR_CALLBACK_PATH=/valid_signador/callback
 ```
 
 ### Entorns
 
-- **Desenvolupament/Test**: `https://signador-pre.aoc.cat/signador`
-- **Producció**: `https://signador.aoc.cat/signador`
+- **Desenvolupament/Test**: `https://signador-pre.aoc.cat`
+- **Producció**: `https://signador.aoc.cat`
 
 ### Registre amb el Consorci AOC
 
