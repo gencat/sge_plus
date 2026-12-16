@@ -12,6 +12,7 @@ describe Decidim::SignatureCollection::Admin::CandidaciesController do
   let!(:created_candidacy) { create(:candidacy, :created, organization:) }
 
   before do
+    allow(Decidim::Valid).to receive(:admin_certificate_login_required).and_return(false)
     request.env["decidim.current_organization"] = organization
     candidacy.author.update(admin_terms_accepted_at: Time.current)
     candidacy.committee_members.approved.first.user.update(admin_terms_accepted_at: Time.current)

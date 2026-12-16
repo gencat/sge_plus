@@ -24,6 +24,7 @@ module Decidim
         end
 
         before do
+          allow(Decidim::Valid).to receive(:admin_certificate_login_required).and_return(false)
           request.env["decidim.current_organization"] = organization
         end
 
