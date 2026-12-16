@@ -48,10 +48,19 @@ end
 # cannot share connections between processes.
 on_worker_boot do
   ActiveRecord::Base.establish_connection if defined?(ActiveRecord)
+end
 
+# Puma metrics for prometheus_exporter. This runs in the master process, which
+# knows the stats of all workers (inside a worker the stats are incomplete).
+# See the "Puma metrics" section of the prometheus_exporter README.
+after_worker_boot do
   require "prometheus_exporter/instrumentation"
   PrometheusExporter::Instrumentation::Puma.start unless PrometheusExporter::Instrumentation::Puma.started?
 end
+
+# ECS stops the container with SIGTERM. Puma already shuts down gracefully;
+# this only makes it exit with code 0 instead of 1 afterwards.
+raise_exception_on_sigterm false
 
 # Allow puma to be restarted by `rails restart` command.
 plugin :tmp_restart

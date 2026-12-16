@@ -31,7 +31,8 @@ module Decidim
         senate: "senate",
         congress_and_senate: "congress_and_senate",
         european_parliament: "european_parliament",
-        parliament_of_catalonia: "parliament_of_catalonia"
+        parliament_of_catalonia: "parliament_of_catalonia",
+        municipal: "municipal"
       }, prefix: true
 
       validates :title, :description, :signature_type, presence: true

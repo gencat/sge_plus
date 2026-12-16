@@ -132,12 +132,22 @@ module Decidim
 
       context "when the document number has already signed the candidacy" do
         before do
-          create(:candidacy_user_vote, candidacy:, hash_id: form.hash_id)
+          create(:candidacy_user_vote, :signed, candidacy:, hash_id: form.hash_id)
         end
 
         it "is not valid" do
           expect(form).not_to be_valid
           expect(form.errors.details[:document_number]).to include(error: :taken)
+        end
+      end
+
+      context "when the document number has an unsigned vote from an abandoned signature process" do
+        before do
+          create(:candidacy_user_vote, candidacy:, hash_id: form.hash_id)
+        end
+
+        it "is valid" do
+          expect(form).to be_valid
         end
       end
 

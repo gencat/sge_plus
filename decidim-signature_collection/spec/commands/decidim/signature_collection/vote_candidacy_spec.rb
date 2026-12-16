@@ -208,13 +208,35 @@ module Decidim
           end
         end
 
-        context "when another signature exists with the same hash_id" do
+        context "when another signed signature exists with the same hash_id" do
           before do
-            create(:candidacy_user_vote, candidacy:, hash_id: form.hash_id)
+            create(:candidacy_user_vote, :signed, candidacy:, hash_id: form.hash_id)
           end
 
           it "broadcasts invalid" do
             expect { command.call }.to broadcast :invalid
+          end
+        end
+
+        context "when an unsigned signature exists with the same hash_id" do
+          let!(:unsigned_vote) { create(:candidacy_user_vote, candidacy:, hash_id: form.hash_id) }
+
+          it "broadcasts ok" do
+            expect { command.call }.to broadcast :ok
+          end
+
+          it "replaces the unsigned vote with the new one" do
+            expect { command.call }.not_to change(CandidaciesVote, :count)
+            expect(CandidaciesVote.exists?(unsigned_vote.id)).to be false
+          end
+        end
+
+        context "when an unsigned signature exists for another person" do
+          let!(:other_vote) { create(:candidacy_user_vote, candidacy:) }
+
+          it "keeps it" do
+            expect { command.call }.to change(CandidaciesVote, :count).by(1)
+            expect(CandidaciesVote.exists?(other_vote.id)).to be true
           end
         end
       end
