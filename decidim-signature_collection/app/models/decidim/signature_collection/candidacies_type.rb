@@ -43,6 +43,13 @@ module Decidim
       validates_upload :banner_image, uploader: Decidim::BannerImageUploader
 
       scope :published, -> { where(published: true) }
+      # Types without any signature period configured are not considered active.
+      scope :signature_period_active, lambda {
+        now = Time.current
+
+        where(signature_period_start: [nil, ..now], signature_period_end: [nil, now..])
+          .where("signature_period_start IS NOT NULL OR signature_period_end IS NOT NULL")
+      }
 
       def allowed_signature_types_for_candidacies
         return %w(online offline any) if any_signature_type?

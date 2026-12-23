@@ -85,14 +85,10 @@ module Decidim
 
       scope_search_multi :with_any_state, [:accepted, :rejected, :answered, :open, :closed]
 
-      scope :currently_signable, lambda {
-        where(signature_start_date: ..Date.current)
-          .where(signature_end_date: Date.current..)
-      }
-      scope :currently_unsignable, lambda {
-        where("signature_start_date > ?", Date.current)
-          .or(where(signature_end_date: ...Date.current))
-      }
+      # Signing depends only on the signature period of the candidacy type (see
+      # `signature_period_active?`), so the candidacy's own dates are ignored here.
+      scope :currently_signable, -> { where(scoped_type: CandidaciesTypeScope.signature_period_active) }
+      scope :currently_unsignable, -> { where.not(scoped_type: CandidaciesTypeScope.signature_period_active) }
 
       scope :answered, -> { where.not(answered_at: nil) }
 

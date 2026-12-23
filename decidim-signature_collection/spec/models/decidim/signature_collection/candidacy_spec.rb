@@ -107,6 +107,79 @@ module Decidim
       end
     end
 
+    describe "open and closed scopes" do
+      let(:organization) { create(:organization) }
+      let(:period_start) { 1.week.ago }
+      let(:period_end) { 1.week.from_now }
+      let(:type) { create(:candidacies_type, organization:, signature_period_start: period_start, signature_period_end: period_end) }
+      let(:end_date) { nil }
+      let!(:candidacy) do
+        create(:candidacy, organization:, scoped_type: create(:candidacies_type_scope, type:), signature_end_date: end_date)
+      end
+
+      shared_examples "an open candidacy" do
+        it "is only included in the open scope" do
+          expect(described_class.open).to include(candidacy)
+          expect(described_class.closed).not_to include(candidacy)
+        end
+      end
+
+      shared_examples "a closed candidacy" do
+        it "is only included in the closed scope" do
+          expect(described_class.open).not_to include(candidacy)
+          expect(described_class.closed).to include(candidacy)
+        end
+      end
+
+      context "when the type period is active" do
+        it_behaves_like "an open candidacy"
+      end
+
+      context "when the type period has finished" do
+        let(:period_end) { 1.day.ago }
+
+        it_behaves_like "a closed candidacy"
+      end
+
+      context "when the type period has not started" do
+        let(:period_start) { 1.day.from_now }
+
+        it_behaves_like "a closed candidacy"
+      end
+
+      context "when the type period has no end" do
+        let(:period_end) { nil }
+
+        it_behaves_like "an open candidacy"
+      end
+
+      context "when the type period has no start" do
+        let(:period_start) { nil }
+
+        it_behaves_like "an open candidacy"
+      end
+
+      context "when the type has no period" do
+        let(:period_start) { nil }
+        let(:period_end) { nil }
+
+        it_behaves_like "a closed candidacy"
+      end
+
+      context "when the candidacy end date has passed but the type period is active" do
+        let(:end_date) { Date.current - 1.day }
+
+        it_behaves_like "an open candidacy"
+      end
+
+      context "when the candidacy end date is in the future but the type period has finished" do
+        let(:period_end) { 1.day.ago }
+        let(:end_date) { Date.current + 1.day }
+
+        it_behaves_like "a closed candidacy"
+      end
+    end
+
     context "when validating candidacy" do
       let(:validating_candidacy) do
         build(:candidacy,
