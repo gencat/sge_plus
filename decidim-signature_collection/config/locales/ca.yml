@@ -403,10 +403,10 @@ ca:
       application_helper:
         filter_state_values:
           accepted: Ha aconseguit les signatures
-          all: Tots
+          all: Tot
           answered: Amb resposta
-          closed: Tancat
-          open: Obertes
+          closed: Tancada
+          open: Activa
           rejected: No ha aconseguit les signatures
         filter_type_values:
           all: Tots
@@ -651,7 +651,7 @@ ca:
           accepted: Amb les signatures necessàries
           created: Creada
           discarded: Descartada
-          open: Obertes
+          open: Activa
           rejected: No ha aconseguit les signatures
           validating: Validació tècnica
         type_not_published: Aquesta candidatura no està publicada encara.

@@ -404,10 +404,10 @@ es:
       application_helper:
         filter_state_values:
           accepted: Ha conseguido las firmas
-          all: Todos
+          all: Todo
           answered: Contestada
-          closed: Cerrado
-          open: Abiertas
+          closed: Cerrada
+          open: Activa
           rejected: No ha conseguido las firmas
         filter_type_values:
           all: Todos
@@ -653,7 +653,7 @@ es:
           accepted: Con las firmas necesarias
           created: Creada
           discarded: Descartada
-          open: Abiertas
+          open: Activa
           rejected: No ha conseguido las firmas
           validating: Validación técnica
         type_not_published: Esta candidatura no está publicada aún.
