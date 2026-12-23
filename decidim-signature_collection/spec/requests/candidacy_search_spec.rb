@@ -10,8 +10,6 @@ RSpec.describe "Candidacy search" do
   let(:type2) { create(:candidacies_type, organization:) }
   let(:scoped_type1) { create(:candidacies_type_scope, type: type1) }
   let(:scoped_type2) { create(:candidacies_type_scope, type: type2) }
-  let(:upcoming_type) { create(:candidacies_type, organization:, signature_period_start: 2.days.from_now, signature_period_end: 22.days.from_now) }
-  let(:upcoming_scoped_type) { create(:candidacies_type_scope, type: upcoming_type) }
   let(:user1) { create(:user, :confirmed, organization:, name: "John McDoggo", nickname: "john_mcdoggo") }
   let(:user2) { create(:user, :confirmed, organization:, nickname: "doggotrainer") }
   let(:area1) { create(:area, organization:) }
@@ -20,7 +18,6 @@ RSpec.describe "Candidacy search" do
   let!(:candidacy1) { create(:candidacy, id: 999_999, title: { en: "A doggo" }, scoped_type: scoped_type1, organization:) }
   let!(:candidacy2) { create(:candidacy, description: { en: "There is a doggo in the office" }, scoped_type: scoped_type2, organization:) }
   let!(:candidacy3) { create(:candidacy, organization:) }
-  let!(:candidacy_without_end_date) { create(:candidacy, organization:, signature_end_date: nil) }
   let!(:area1_candidacy) { create(:candidacy, organization:, area: area1) }
   let!(:area2_candidacy) { create(:candidacy, organization:, area: area2) }
   let!(:user1_candidacy) { create(:candidacy, organization:, author: user1) }
@@ -30,7 +27,7 @@ RSpec.describe "Candidacy search" do
   let!(:rejected_candidacy) { create(:candidacy, :rejected, organization:) }
   let!(:answered_rejected_candidacy) { create(:candidacy, :rejected, organization:, answered_at: Time.current) }
   let!(:created_candidacy) { create(:candidacy, :created, organization:) }
-  let!(:user1_created_candidacy) { create(:candidacy, :created, organization:, author: user1, scoped_type: upcoming_scoped_type) }
+  let!(:user1_created_candidacy) { create(:candidacy, :created, organization:, author: user1, signature_start_date: Date.current + 2.days, signature_end_date: Date.current + 22.days) }
 
   let(:filter_params) { {} }
   let(:request_path) { decidim_candidacies.candidacies_path }
@@ -48,7 +45,6 @@ RSpec.describe "Candidacy search" do
     expect(subject).to include(decidim_escape_translated(candidacy1.title))
     expect(subject).to include(decidim_escape_translated(candidacy2.title))
     expect(subject).to include(decidim_escape_translated(candidacy3.title))
-    expect(subject).to include(decidim_escape_translated(candidacy_without_end_date.title))
     expect(subject).to include(decidim_escape_translated(area1_candidacy.title))
     expect(subject).to include(decidim_escape_translated(area2_candidacy.title))
     expect(subject).to include(decidim_escape_translated(user1_candidacy.title))

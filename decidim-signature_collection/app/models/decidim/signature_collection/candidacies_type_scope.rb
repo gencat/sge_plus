@@ -31,8 +31,6 @@ module Decidim
         greater_than: 0
       }
 
-      scope :signature_period_active, -> { joins(:type).merge(CandidaciesType.signature_period_active) }
-
       def global_scope?
         decidim_scopes_id.nil?
       end
