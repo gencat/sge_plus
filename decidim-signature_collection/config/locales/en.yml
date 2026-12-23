@@ -406,7 +406,7 @@ en:
           all: All
           answered: Answered
           closed: Closed
-          open: Open
+          open: Active
           rejected: Not enough signatures
         filter_type_values:
           all: All
@@ -652,7 +652,7 @@ en:
           accepted: Enough signatures
           created: Created
           discarded: Discarded
-          open: Open
+          open: Active
           rejected: Not enough signatures
           validating: Technical validation
         type_not_published: This candidacy is not published yet.
