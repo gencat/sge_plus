@@ -107,6 +107,31 @@ module Decidim
       end
     end
 
+    describe "open and closed scopes" do
+      let(:type) { create(:candidacies_type, signature_period_start: 1.month.ago, signature_period_end: type_end) }
+      let(:candidacy) do
+        create(:candidacy, organization: type.organization, scoped_type: create(:candidacies_type_scope, type:), signature_end_date: end_date)
+      end
+
+      [
+        ["has no end date and the type period is active", nil, 1.day, :open],
+        ["has no end date and the type period has finished", nil, -1.day, :closed],
+        ["extends a finished type period", 1.day, -1.day, :open],
+        ["has a past end date", -1.day, 1.day, :closed]
+      ].each do |description, end_offset, type_offset, expected_scope|
+        context "when the candidacy #{description}" do
+          let(:end_date) { end_offset && (Date.current + end_offset) }
+          let(:type_end) { Time.current + type_offset }
+
+          it "is only included in the #{expected_scope} scope" do
+            scopes = [:open, :closed].select { |scope| described_class.public_send(scope).exists?(candidacy.id) }
+
+            expect(scopes).to eq([expected_scope])
+          end
+        end
+      end
+    end
+
     context "when validating candidacy" do
       let(:validating_candidacy) do
         build(:candidacy,
