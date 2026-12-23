@@ -27,7 +27,7 @@ ca:
         user: Membre del comitè
       candidacies_settings:
         candidacies_order: Ordre
-        creation_enabled: Permetre la creació d'candidatures
+        creation_enabled: Permetre la creació de candidatures
       candidacies_type:
         area_enabled: Permet a les autores triar l'àrea de la seva candidatura
         attachments_enabled: Habilitat arxius adjunts
@@ -42,7 +42,7 @@ ca:
         minimum_committee_members: Nombre mínim de membres de la comissió
         minimum_signing_age: Edat mínima per signar
         online_signature_enabled: S'ha activat la signatura digital
-        only_global_scope_enabled: Permetre només la creació d'candidatures d'àmbit global
+        only_global_scope_enabled: Permetre només la creació de candidatures d'àmbit global
         promoting_committee_enabled: Habilita el comitè promotor
         signature_period_start_less_than: L'inici del període de signatures ha de ser anterior a la data de finalització
         signature_period_start: Inici del període de signatures
@@ -111,8 +111,8 @@ ca:
   decidim:
     admin:
       actions:
-        new_candidacy_type: Nou tipus d'candidatura
-        new_candidacy_type_scope: Afegir àmbit del tipus d'candidatura
+        new_candidacy_type: Nou tipus de candidatura
+        new_candidacy_type_scope: Afegir àmbit del tipus de candidatura
       filters:
         candidacies:
           decidim_area_id_eq:
@@ -138,14 +138,14 @@ ca:
         attachments: Adjunts
         committee_members: Membres de la comissió
         information: Informació
-        candidacy_type_scopes: Àmbits del tipus d'candidatura
+        candidacy_type_scopes: Àmbits del tipus de candidatura
         candidacies: Candidatures
         candidacies_menu:
           see_candidacy: Veure la candidatura
         candidacies_settings: Configuració
         candidacies_submenu:
           info: Quant a aquesta candidatura
-        candidacies_types: Tipus d'candidatures
+        candidacies_types: Tipus de candidatures
         moderations: Moderacions
       models:
         candidacies:
@@ -163,13 +163,13 @@ ca:
           fields:
             scope: Àmbit
             supports_required: Signatures necessàries
-          name: Àmbit del tipus d'candidatura
+          name: Àmbit del tipus de candidatura
         candidacies_types:
           fields:
             created_at: Creat el
             published: Publicat
-            title: Tipus d'candidatures
-          name: Tipus d'candidatura
+            title: Tipus de candidatures
+          name: Tipus de candidatura
         candidacies_votes:
           fields:
             date_and_time: Data i hora
@@ -193,7 +193,7 @@ ca:
           candidacies: Totes les candidatures
       titles:
         candidacies: Candidatures
-        candidacies_types: Tipus d'candidatures
+        candidacies_types: Tipus de candidatures
     candidacies:
       actions:
         answer: Resposta
@@ -238,7 +238,7 @@ ca:
       badges:
         candidacies:
           conditions:
-          - Anar a l'espai d'Candidatures
+          - Anar a l'espai de Candidatures
           - Segueix les passes per crear una nova candidatura
           description: Aquest distintiu es concedeix quan promous noves candidatures, unint-te amb altres per dur-les a terme.
           description_another: Aquesta participant ha publicat %{score} candidatures.
@@ -293,8 +293,8 @@ ca:
             no_files: No s'han trobat fitxers XML per a aquesta candidatura.
         index:
           candidacies_types:
-            alert_html: "<p>Has de crear com a mínim un tipus d'candidatura per tal que les participants puguin començar a crear les seves candidatures.</p><p>%{link}</p>"
-            button: Nou tipus d'candidatura
+            alert_html: "<p>Has de crear com a mínim un tipus de candidatura per tal que les participants puguin començar a crear les seves candidatures.</p><p>%{link}</p>"
+            button: Nou tipus de candidatura
         candidacies:
           accept:
             success: La candidatura s'ha acceptat correctament.
@@ -342,28 +342,28 @@ ca:
             publication_date: Publicada més recentment
             random: Aleatori
             signatures: Més signades
-            title: Configuració d'candidatures
+            title: Configuració de candidatures
         candidacies_type_scopes:
           create:
             error: S'ha produït un error en crear un nou àmbit per la candidatura seleccionada.
-            success: S'ha creat un nou àmbit per al tipus d'candidatura donat.
+            success: S'ha creat un nou àmbit per al tipus de candidatura donat.
           destroy:
             success: L'àmbit s'ha eliminat correctament.
           edit:
-            title: Edita l'àmbit del tipus d'candidatura
+            title: Edita l'àmbit del tipus de candidatura
             update: Actualitza
           new:
             create: Crear
-            title: Crea l'àmbit del tipus d'candidatura
+            title: Crea l'àmbit del tipus de candidatura
           update:
             error: S'ha produït un error en actualitzar l'àmbit.
             success: L'àmbit s'ha actualitzat correctament.
         candidacies_types:
           create:
-            error: S'ha produït un error en crear el tipus d'candidatura.
-            success: S'ha creat amb èxit un nou tipus d'candidatura. Has de definir com a mínim un àmbit per aquest tipus d'candidatura perquè es pugui fer servir.
+            error: S'ha produït un error en crear el tipus de candidatura.
+            success: S'ha creat amb èxit un nou tipus de candidatura. Has de definir com a mínim un àmbit per aquest tipus de candidatura perquè es pugui fer servir.
           destroy:
-            success: S'ha eliminat correctament el tipus d'candidatura.
+            success: S'ha eliminat correctament el tipus de candidatura.
           edit:
             publish: Publica
             update: Actualitza
@@ -371,16 +371,16 @@ ca:
           form:
             authorizations: Configuració de l'autorització
             child_scope_threshold_enabled_help_html: 'Aquest ajust de configuració no admet les votacions sense connexió. Aquest habilita els subàmbits i funciona amb un gestor d''autoritzacions que associa un àmbit a la participant. Assegura''t de seleccionar aquesta autorització, més avall a la configuració d''autoritzacions. Per a que funcioni, els àmbits han de configurar-se de forma jerárquica: 1 Pare - N fills. Per a més informació sobre com funciona aquesta configuració, consulta la <a href="https://docs.decidim.org/en/admin/spaces/candidacies/" target="_blank"> documentació sobre l''administració d''candidatures</a>.'
-            only_global_scope_enabled_help_html: Marca aquesta casella si has habilitat "Activar signatures per subàmbit" i vas configurar l'àmbit global com l'àmbit principal. En habilitar aquesta casella, la selecció del tipus d'candidatura s'ometrà en l'assistent de creació d'candidatures. Per a més informació sobre com funciona aquesta configuració, consulta la <a href="https://docs.decidim.org/en/admin/spaces/candidacies/" target="_blank">documentació sobre l'administració d'candidatures</a>.
+            only_global_scope_enabled_help_html: Marca aquesta casella si has habilitat "Activar signatures per subàmbit" i vas configurar l'àmbit global com l'àmbit principal. En habilitar aquesta casella, la selecció del tipus de candidatura s'ometrà en l'assistent de creació de candidatures. Per a més informació sobre com funciona aquesta configuració, consulta la <a href="https://docs.decidim.org/en/admin/spaces/candidacies/" target="_blank">documentació sobre l'administració de candidatures</a>.
             options: Opcions
           candidacy_type_scopes:
-            title: Àmbits del tipus d'candidatura
+            title: Àmbits del tipus de candidatura
           new:
             create: Crear
-            title: Nou tipus d'candidatura
+            title: Nou tipus de candidatura
           update:
-            error: S'ha produït un error en actualitzar el tipus d'candidatura.
-            success: El tipus d'candidatura s'ha actualitzat correctament.
+            error: S'ha produït un error en actualitzar el tipus de candidatura.
+            success: El tipus de candidatura s'ha actualitzat correctament.
       admin_log:
         candidacy:
           publish: "%{user_name} ha publicat la candidatura %{resource_name}"
@@ -390,9 +390,9 @@ ca:
         candidacies_settings:
           update: "%{user_name} ha actualitzat la configuració de les candidatures"
         candidacies_type:
-          create: "%{user_name} ha creat el tipus d'candidatura %{resource_name}"
-          delete: "%{user_name} ha esborrat el tipus d'candidatura %{resource_name}"
-          update: "%{user_name} ha actualitzat el tipus d'candidatura %{resource_name}"
+          create: "%{user_name} ha creat el tipus de candidatura %{resource_name}"
+          delete: "%{user_name} ha esborrat el tipus de candidatura %{resource_name}"
+          update: "%{user_name} ha actualitzat el tipus de candidatura %{resource_name}"
       admin_states:
         accepted: Ha aconseguit les signatures necessàries
         created: Creada
@@ -445,7 +445,7 @@ ca:
           back: Torna
           continue: Continua
         promotal_committee:
-          individual_help_text: Aquest tipus d'candidatura requereix una Comissió Promotora que consta d'almenys %{committee_size} persones (testimonis). Has de compartir el següent enllaç amb les altres persones que formen part d'aquesta candidatura. Quan els teus contactes rebin aquest enllaç, hauran de seguir els passos indicats.
+          individual_help_text: Aquest tipus de candidatura requereix una Comissió Promotora que consta d'almenys %{committee_size} persones (testimonis). Has de compartir el següent enllaç amb les altres persones que formen part d'aquesta candidatura. Quan els teus contactes rebin aquest enllaç, hauran de seguir els passos indicats.
           more_information: "(Més informació)"
         select_candidacy_type:
           back: Torna
@@ -575,7 +575,7 @@ ca:
             attachments: Documentació adjunta (escriu el nom de cada document a continuació)
             description: 'Descripció:'
             title: 'Títol:'
-            type: Tipus d'candidatura
+            type: Tipus de candidatura
           legal_text: Les dades personals recollides seran incorporades i tractades confidencialment per l'organització, d'acord amb la legislació actual.
           members_header: Membres de la comissió promotora de la candidatura
           phone_number: Número de telèfon
@@ -624,7 +624,7 @@ ca:
         candidacy_link:
           check_candidacy_details: 'Comparteix el següent enllaç per convicar altres persones a formar part de la Comissió Promotora de la teva candidatura:'
           here: aquí
-        more_information: Aquí tens més informació sobre el procés de creació d'candidatures.
+        more_information: Aquí tens més informació sobre el procés de creació de candidatures.
         progress_report_body_for: La candidatura %{title} ha arribat al %{percentage}% de les signatures necessàries.
         progress_report_for: 'Resum de la candidatura: %{title}'
         promotal_committee_help: "Recorda enviar-la a <b>Validació Tècnica</b> per a què una administradora la validi i la publiqui. Un cop enviada a ja no es podrà tornar a editar."
@@ -689,7 +689,7 @@ ca:
           signatures: El número de signatures que va recollir aquesta candidatura
           state: L'estat en què es troba aquesta candidatura en aquest moment
           title: El títol de la candidatura
-          type: El tipus d'candidatura
+          type: El tipus de candidatura
           updated_at: La data de la darrera actualització d'aquesta candidatura
           url: L'URL de la candidatura
     resources:
