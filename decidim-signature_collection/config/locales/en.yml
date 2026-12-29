@@ -510,6 +510,8 @@ en:
           help: Please, fill the following fields with your personal data to sign the candidacy.
         finish:
           back_to_candidacy: Back to candidacy
+          download_signature: Download your signature (XML)
+          download_unavailable: The signature cannot be downloaded in this session.
       candidacy_votes:
         create:
           error: There was a problem signing the candidacy.

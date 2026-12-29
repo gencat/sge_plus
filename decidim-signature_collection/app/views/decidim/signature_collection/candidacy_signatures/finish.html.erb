@@ -1,5 +1,11 @@
 <%= cell("decidim/announcement", t("decidim.signature_collection.candidacy_votes.create.success_html", title: translated_attribute(current_candidacy.title)), callout_class: "secondary") %>
 
+<% if @downloadable_vote %>
+  <%= link_to t(".download_signature"), download_candidacy_signatures_path(current_candidacy), class: "button button__sm md:button__lg button__text-secondary" %>
+<% else %>
+  <%= cell("decidim/announcement", t(".download_unavailable"), callout_class: "warning") %>
+<% end %>
+
 <%= link_to candidacy_path(current_candidacy), class: "button button__sm md:button__lg button__text-secondary" do %>
   <%= icon "arrow-left-line" %>
   <%= t(".back_to_candidacy") %>

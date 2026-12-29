@@ -20,7 +20,9 @@ module ValidSignador
 
         if response["status"] == "OK" && response["signResult"].present?
           signed_document = Base64.decode64(response["signResult"])
-          vote.update(encrypted_xml_doc_signed: Decidim::SignatureCollection::DataEncryptor.new(secret: Rails.application.secret_key_base).encrypt(signed_document))
+          vote.update!(encrypted_xml_doc_signed: Decidim::SignatureCollection::DataEncryptor.new(secret: Rails.application.secret_key_base).encrypt(signed_document))
+
+          grant_download_for_signing_session(vote)
 
           redirect_to Decidim::SignatureCollection::Engine.routes.url_helpers.finish_candidacy_signatures_path(current_candidacy)
         else
@@ -36,6 +38,15 @@ module ValidSignador
     end
 
     private
+
+    def grant_download_for_signing_session(vote)
+      session.delete(:downloadable_candidacy_vote_id)
+      process_state = session[:valid_signador_process]&.with_indifferent_access
+      return if process_state.blank?
+      return unless process_state[:token] == vote.signador_token && process_state[:candidacy_id] == vote.candidacy.id
+
+      session[:downloadable_candidacy_vote_id] = vote.id
+    end
 
     def fetch_signature(token)
       ValidSignador::Client.new(session: session).get_signature(token: token)

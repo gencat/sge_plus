@@ -93,6 +93,10 @@ Author, members of the promoter committee and followers will receive it.
 
 ## Exporting online signatures
 
+After signing online, participants can download their signed XML from the confirmation
+screen in the same browser session, whether or not they are signed in. The download
+is not available as a history of past signatures. Paper signatures do not produce an XML.
+
 When the signature method is set to any or face to face it may be necessary to implement
 a mechanism to validate that there are no duplicated signatures. To do so the engine provides
 a functionality that allows exporting the online signatures to validate them against physical

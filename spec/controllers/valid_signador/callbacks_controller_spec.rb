@@ -16,7 +16,7 @@ RSpec.describe ValidSignador::CallbacksController do
     context "when process state exists in session" do
       let(:process_state) do
         {
-          token_id: token,
+          token: token,
           candidacy_id: vote.candidacy.id,
           document_original: "<xml>Original</xml>",
           timestamp_inici: Time.current.iso8601,
@@ -58,6 +58,16 @@ RSpec.describe ValidSignador::CallbacksController do
         it "keeps the vote with the signed document" do
           expect { post :create, params: params }.not_to change(Decidim::SignatureCollection::CandidaciesVote, :count)
           expect(vote.reload.encrypted_xml_doc_signed).to be_present
+          expect(session[:downloadable_candidacy_vote_id]).to eq(vote.id)
+        end
+
+        it "does not grant download access to a different signing session" do
+          session[:valid_signador_process] = process_state.merge(token: "another-token")
+          session[:downloadable_candidacy_vote_id] = vote.id
+
+          post :create, params: params
+
+          expect(session[:downloadable_candidacy_vote_id]).to be_nil
         end
       end
 
@@ -190,6 +200,7 @@ RSpec.describe ValidSignador::CallbacksController do
         post :create, params: params
 
         expect(response).to be_redirect
+        expect(session[:downloadable_candidacy_vote_id]).to be_nil
       end
     end
   end

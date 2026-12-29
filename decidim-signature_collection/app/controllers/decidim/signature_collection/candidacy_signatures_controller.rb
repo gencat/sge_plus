@@ -38,6 +38,7 @@ module Decidim
         VoteCandidacy.call(@vote_form) do
           on(:ok) do |vote|
             session[:candidacy_vote_form] = {}
+            session.delete(:downloadable_candidacy_vote_id)
 
             result = ValidSignador::StartSignatureProcess.new(
               vote: vote,
@@ -59,6 +60,19 @@ module Decidim
             redirect_to fill_personal_data_path
           end
         end
+      end
+
+      def finish
+        @downloadable_vote = downloadable_vote
+      end
+
+      def download
+        vote = downloadable_vote
+        return head :not_found unless vote
+
+        response.headers["Cache-Control"] = "no-store"
+        signed_document = DataEncryptor.new(secret: Rails.application.secret_key_base).decrypt(vote.encrypted_xml_doc_signed)
+        send_data signed_document, filename: vote.filename.presence || "signature.xml", type: "application/xml", disposition: "attachment"
       end
 
       private
@@ -83,7 +97,15 @@ module Decidim
       end
 
       def authorize_wizard_step
-        enforce_permission_to :sign_candidacy, :candidacy, candidacy: current_candidacy
+        action = %w(finish download).include?(action_name) ? :read : :sign_candidacy
+        enforce_permission_to action, :candidacy, candidacy: current_candidacy
+      end
+
+      def downloadable_vote
+        vote_id = session[:downloadable_candidacy_vote_id]
+        return if vote_id.blank?
+
+        current_candidacy.votes.with_xml_signed.find_by(id: vote_id)
       end
 
       def set_wizard_steps
