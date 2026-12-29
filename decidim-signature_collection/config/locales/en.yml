@@ -517,6 +517,8 @@ en:
           success_html: Congratulations! The <strong> %{title}</strong> candidacy has been successfully signed.
         invalid_vote: The signature was not found or is no longer valid.
         missing_signature: The signature was not received.
+        signer_document_mismatch: The certificate document number does not match the one entered in the form.
+        signer_document_unavailable: The certificate and form document numbers could not be compared.
         sign_description: "Electronic signature for candidacy '%{title}'"
         signature_error: "Error obtaining signature: %{message}"
         personal_data:
