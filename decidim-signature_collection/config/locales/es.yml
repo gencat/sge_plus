@@ -256,6 +256,10 @@ es:
     signature_collection:
       actions:
         answer: Responder
+      export:
+        xml:
+          no_files: No se han encontrado ficheros XML para esta candidatura.
+          invalid_files: No se puede generar el ZIP porque algún XML no tiene datos válidos para el nombre del archivo o porque hay nombres de ZIP duplicados. Comprueba los datos de las firmas.
       admin:
         actions:
           export_all: Exportar todo
@@ -288,9 +292,6 @@ es:
               most_recent: Más recientes
         exports:
           candidacies: Candidaturas
-        export:
-          xml:
-            no_files: No se han encontrado ficheros XML para esta candidatura.
         index:
           candidacies_types:
             alert_html: "<p>Tienes que crear por lo menos un tipo de candidatura para que las participantes puedan empezar a crear sus candidaturas.</p><p>%{link}</p>"

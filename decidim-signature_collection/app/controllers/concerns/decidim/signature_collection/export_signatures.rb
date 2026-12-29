@@ -45,29 +45,16 @@ module Decidim
       def export_xml_signatures
         enforce_permission_to :export_xml_signatures, :candidacy, candidacy: current_candidacy
 
-        require "zip"
-
         votes_with_xml = current_candidacy.votes.with_xml_signed
         return render(plain: I18n.t("decidim.signature_collection.export.xml.no_files"), status: :not_found) if votes_with_xml.empty?
 
-        encryptor = Decidim::SignatureCollection::DataEncryptor.new(secret: Rails.application.secret_key_base)
-
-        zip_io = StringIO.new
-        Zip::OutputStream.write_buffer(zip_io) do |zos|
-          votes_with_xml.each do |vote|
-            decrypted_xml = encryptor.decrypt(vote.encrypted_xml_doc_signed)
-
-            filename = vote.filename.presence || "vote_#{vote.id}.xml"
-
-            zos.put_next_entry(filename)
-            zos.write decrypted_xml
-          end
-        end
-        zip_io.rewind
+        filename, archive = Decidim::SignatureCollection::SignedXmlArchive.new(votes_with_xml).build
 
         respond_to do |format|
-          format.any { send_data zip_io.read, filename: "signatures_#{current_candidacy.id}.zip", type: "application/zip" }
+          format.any { send_data archive, filename:, type: "application/zip" }
         end
+      rescue Decidim::SignatureCollection::SignedXmlArchive::InvalidXml
+        render plain: I18n.t("decidim.signature_collection.export.xml.invalid_files"), status: :unprocessable_entity
       end
 
       private
