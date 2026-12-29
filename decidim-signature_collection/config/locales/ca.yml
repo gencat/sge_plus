@@ -404,7 +404,6 @@ ca:
         filter_state_values:
           accepted: Ha aconseguit les signatures
           all: Tot
-          answered: Amb resposta
           closed: Tancada
           open: Activa
           rejected: No ha aconseguit les signatures

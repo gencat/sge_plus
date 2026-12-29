@@ -404,7 +404,6 @@ en:
         filter_state_values:
           accepted: Enough signatures
           all: All
-          answered: Answered
           closed: Closed
           open: Active
           rejected: Not enough signatures
