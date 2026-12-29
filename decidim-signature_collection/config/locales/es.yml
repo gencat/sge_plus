@@ -406,7 +406,6 @@ es:
         filter_state_values:
           accepted: Ha conseguido las firmas
           all: Todo
-          answered: Contestada
           closed: Cerrada
           open: Activa
           rejected: No ha conseguido las firmas

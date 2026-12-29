@@ -165,15 +165,9 @@ describe "Filter Candidacies", :slow do
       end
     end
 
-    context "when selecting the answered state" do
-      it "lists the answered candidacies" do
-        within "#panel-dropdown-menu-state" do
-          click_filter_item "Active"
-          click_filter_item "Answered"
-        end
-
-        expect(page).to have_css(".card__grid", count: 1)
-        expect(page).to have_content("1 candidacy")
+    it "does not offer the answered state" do
+      within "#panel-dropdown-menu-state" do
+        expect(page).to have_no_content("Answered")
       end
     end
   end

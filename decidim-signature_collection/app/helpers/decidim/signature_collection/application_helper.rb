@@ -20,8 +20,7 @@ module Decidim
                 TreePoint.new("accepted", t("decidim.signature_collection.application_helper.filter_state_values.accepted")),
                 TreePoint.new("rejected", t("decidim.signature_collection.application_helper.filter_state_values.rejected"))
               ]
-            ),
-            TreePoint.new("answered", t("decidim.signature_collection.application_helper.filter_state_values.answered"))
+            )
           ]
         )
       end
