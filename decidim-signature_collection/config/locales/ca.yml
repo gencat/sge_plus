@@ -256,6 +256,10 @@ ca:
     signature_collection:
       actions:
         answer: Resposta
+      export:
+        xml:
+          no_files: No s'han trobat fitxers XML per a aquesta candidatura.
+          invalid_files: No es pot generar el ZIP perquè algun XML no té dades vàlides per al nom del fitxer o perquè hi ha noms de ZIP duplicats. Comprova les dades de les signatures.
       admin:
         actions:
           export_all: Exportar tot
@@ -288,9 +292,6 @@ ca:
               most_recent: Més recents
         exports:
           candidacies: Candidatures
-        export:
-          xml:
-            no_files: No s'han trobat fitxers XML per a aquesta candidatura.
         index:
           candidacies_types:
             alert_html: "<p>Has de crear com a mínim un tipus de candidatura per tal que les participants puguin començar a crear les seves candidatures.</p><p>%{link}</p>"

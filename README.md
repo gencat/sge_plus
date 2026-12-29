@@ -4,6 +4,10 @@ Free Open-Source participatory democracy, citizen participation and open governm
 
 This is the open-source repository for SGE+. SGE+ is based on [Decidim](https://github.com/decidim/decidim).
 
+## XML signature exports
+
+Signature ZIP archives are named using the election, constituency and candidacy values from the signed XML files: `EEEEEE.CCCCCC.PPPPPP.zip`. If there are multiple combinations of values, the download contains a separate ZIP for each group inside a wrapper ZIP. An error is displayed if an XML file contains values that cannot form a filename or if two groups produce the same filename.
+
 ## Development
 
 ```bash
@@ -14,6 +18,7 @@ bin/rails db:create db:schema:load
 bin/rails db:seed
 bin/dev
 ```
+
 ## Testing
 
 Run `bin/rake decidim:generate_external_test_app` to generate a dummy application to test both the application and the modules.
