@@ -603,6 +603,116 @@ describe Decidim::SignatureCollection::Admin::CandidaciesController do
     end
   end
 
+  describe "GET export_xml_signatures" do
+    let(:candidacy) { create(:candidacy, organization:, signature_type: "any") }
+    let(:encryptor) { Decidim::SignatureCollection::DataEncryptor.new(secret: Rails.application.secret_key_base) }
+
+    def signed_xml(elections: "CONGRESO Y SENADO", scope: "Almería", name: "Candidatura1")
+      <<~XML
+        <oce><candidatura><elecciones>#{elections}</elecciones><circumscripcion>#{scope}</circumscripcion><nombre>#{name}</nombre></candidatura><Signature/></oce>
+      XML
+    end
+
+    def add_signed_vote(xml, filename)
+      create(:candidacy_user_vote, candidacy:, filename:, encrypted_xml_doc_signed: encryptor.encrypt(xml))
+    end
+
+    before { sign_in admin_user, scope: :user }
+
+    it "names the ZIP from the signed XML and preserves its contents" do
+      xml = signed_xml
+      add_signed_vote(xml, "aval.xml")
+      add_signed_vote(xml, "aval2.xml")
+      create(:candidacy_user_vote, candidacy:)
+
+      get :export_xml_signatures, params: { slug: candidacy.to_param }
+
+      expect(response).to have_http_status(:ok)
+      expect(response.media_type).to eq("application/zip")
+      expect(response.headers["Content-Disposition"]).to include("CONGRESO%20Y%20SENADO.Almer%C3%ADa.Candidatura1.zip")
+      Zip::File.open_buffer(response.body) do |zip|
+        expect(zip.entries.map(&:name)).to contain_exactly("aval.xml", "aval2.xml")
+        expect(zip.read("aval.xml")).to eq(xml.b)
+        expect(zip.read("aval2.xml")).to eq(xml.b)
+      end
+    end
+
+    it "creates a separate ZIP for each combination of signed XML values" do
+      first = signed_xml
+      second = signed_xml(elections: "SENADO", scope: "Tenerife")
+      add_signed_vote(first, "one.xml")
+      add_signed_vote(second, "two.xml")
+
+      get :export_xml_signatures, params: { slug: candidacy.to_param }
+
+      expect(response).to have_http_status(:ok)
+      expect(response.headers["Content-Disposition"]).to include("signatures.zip")
+      Zip::File.open_buffer(response.body) do |bundle|
+        expect(bundle.entries.map { |entry| entry.name.dup.force_encoding("UTF-8") }).to contain_exactly("CONGRESO Y SENADO.Almería.Candidatura1.zip", "SENADO.Tenerife.Candidatura1.zip")
+        expect(bundle.entries).to all(have_attributes(gp_flags: satisfy { |flags| flags & Zip::Entry::EFS != 0 }))
+        Zip::File.open_buffer(bundle.read("CONGRESO Y SENADO.Almería.Candidatura1.zip".b)) { |zip| expect(zip.read("one.xml")).to eq(first.b) }
+        Zip::File.open_buffer(bundle.read("SENADO.Tenerife.Candidatura1.zip")) { |zip| expect(zip.read("two.xml")).to eq(second.b) }
+      end
+    end
+
+    it "reports XML data that cannot form a safe filename" do
+      add_signed_vote(signed_xml(name: "A/B"), "aval.xml")
+
+      get :export_xml_signatures, params: { slug: candidacy.to_param }
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response.body).to eq(I18n.t("decidim.signature_collection.export.xml.invalid_files", locale: :en))
+    end
+
+    it "reports malformed XML instead of producing an incorrectly named ZIP" do
+      add_signed_vote("<oce>", "aval.xml")
+
+      get :export_xml_signatures, params: { slug: candidacy.to_param }
+
+      expect(response).to have_http_status(:unprocessable_entity)
+    end
+
+    it "uses decoded XML values and falls back to the vote ID for missing filenames" do
+      xml = signed_xml(name: "Party A &amp; B")
+      vote = add_signed_vote(xml, nil)
+
+      get :export_xml_signatures, params: { slug: candidacy.to_param }
+
+      expect(response).to have_http_status(:ok)
+      expect(response.headers["Content-Disposition"]).to include("CONGRESO%20Y%20SENADO.Almer%C3%ADa.Party%20A%20&%20B.zip")
+      Zip::File.open_buffer(response.body) do |zip|
+        expect(zip.read("vote_#{vote.id}.xml")).to eq(xml.b)
+      end
+    end
+
+    it "rejects XML with missing or repeated candidacy fields" do
+      vote = add_signed_vote("<oce><candidatura><elecciones>CONGRESO</elecciones></candidatura></oce>", "aval.xml")
+
+      get :export_xml_signatures, params: { slug: candidacy.to_param }
+      expect(response).to have_http_status(:unprocessable_entity)
+
+      xml = signed_xml.sub("</nombre>", "</nombre><nombre>Other</nombre>")
+      vote.update!(encrypted_xml_doc_signed: encryptor.encrypt(xml))
+      get :export_xml_signatures, params: { slug: candidacy.to_param }
+      expect(response).to have_http_status(:unprocessable_entity)
+    end
+
+    it "reports ambiguous ZIP names from different groups" do
+      add_signed_vote(signed_xml(scope: "A.B", name: "C"), "one.xml")
+      add_signed_vote(signed_xml(scope: "A", name: "B.C"), "two.xml")
+
+      get :export_xml_signatures, params: { slug: candidacy.to_param }
+
+      expect(response).to have_http_status(:unprocessable_entity)
+    end
+
+    it "returns not found when no signed XML exists" do
+      get :export_xml_signatures, params: { slug: candidacy.to_param }
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
   context "when GET export" do
     context "and user" do
       before do

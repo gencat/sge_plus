@@ -69,3 +69,5 @@ decidim-signature_collection/spec/decidim_dummy_app/
 .byebug_history
 .DS_Store
 /public/sw.js*
+
+app/views/static/api/docs

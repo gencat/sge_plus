@@ -256,6 +256,10 @@ en:
     signature_collection:
       actions:
         answer: Answer
+      export:
+        xml:
+          no_files: No XML files found for this candidacy.
+          invalid_files: The ZIP cannot be generated because an XML file has invalid data for the filename or ZIP names are duplicated. Check the signature data.
       admin:
         actions:
           export_all: Export all
@@ -288,9 +292,6 @@ en:
               most_recent: Most recent
         exports:
           candidacies: Candidacies
-        export:
-          xml:
-            no_files: No XML files found for this candidacy.
         index:
           candidacies_types:
             alert_html: "<p>You must create at least one candidacy type so participants can start creating candidacies.</p><p> %{link}</p>"
