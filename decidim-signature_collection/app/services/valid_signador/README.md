@@ -195,6 +195,11 @@ bundle exec rspec spec/services/valid_signador/client_spec.rb
 
 ## Limitacions i consideracions
 
+La resposta de Signador es comprova comparant el número de document del
+certificat de la signatura principal amb el de l'XML. Aquesta comparació no
+verifica la signatura ni valida la confiança, la vigència o la revocació del
+certificat, ni el segell de temps.
+
 1. **Timeout del token**: Els tokens del Signador expiren després d'aproximadament 15 minuts
 2. **Disponibilitat de signatures**: Les signatures recuperades només estan disponibles durant 15 dies
 3. **Sincronització horària**: El servidor ha de tenir l'hora sincronitzada (±1 hora respecte al servidor Signador)

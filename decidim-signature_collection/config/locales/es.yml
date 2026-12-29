@@ -517,6 +517,8 @@ es:
           success_html: '¡Enhorabuena! Has firmado la candidatura <strong> %{title}</strong> correctamente.'
         invalid_vote: La firma no se ha encontrado o ya no es válida.
         missing_signature: No se ha recibido la firma.
+        signer_document_mismatch: El documento del certificado no coincide con el documento indicado en el formulario.
+        signer_document_unavailable: No se han podido comparar los documentos del certificado y del formulario.
         sign_description: "Firma electrónica de la candidatura '%{title}'"
         signature_error: "Error obteniendo la firma: %{message}"
         personal_data:
