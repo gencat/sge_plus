@@ -119,7 +119,7 @@ describe "Filter Candidacies", :slow do
       it "lists the open candidacies", :slow do
         within "#panel-dropdown-menu-state" do
           click_filter_item "All"
-          click_filter_item "Open"
+          click_filter_item "Active"
         end
 
         expect(page).to have_css(".card__grid", count: 5)
@@ -130,7 +130,7 @@ describe "Filter Candidacies", :slow do
     context "when selecting the closed state" do
       it "lists the closed candidacies" do
         within "#panel-dropdown-menu-state" do
-          click_filter_item "Open"
+          click_filter_item "Active"
           click_filter_item "Closed"
         end
 
@@ -142,7 +142,7 @@ describe "Filter Candidacies", :slow do
     context "when selecting the accepted state" do
       it "lists the accepted candidacies" do
         within "#panel-dropdown-menu-state" do
-          click_filter_item "Open"
+          click_filter_item "Active"
           click_on(id: "dropdown-trigger-with_any_state_state_closed")
           click_filter_item "Enough signatures"
         end
@@ -155,7 +155,7 @@ describe "Filter Candidacies", :slow do
     context "when selecting the rejected state" do
       it "lists the rejected candidacies" do
         within "#panel-dropdown-menu-state" do
-          click_filter_item "Open"
+          click_filter_item "Active"
           click_on(id: "dropdown-trigger-with_any_state_state_closed")
           click_filter_item "Not enough signatures"
         end
@@ -168,7 +168,7 @@ describe "Filter Candidacies", :slow do
     context "when selecting the answered state" do
       it "lists the answered candidacies" do
         within "#panel-dropdown-menu-state" do
-          click_filter_item "Open"
+          click_filter_item "Active"
           click_filter_item "Answered"
         end
 
