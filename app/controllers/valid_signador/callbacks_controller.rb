@@ -19,7 +19,14 @@ module ValidSignador
         response = fetch_signature(token)
 
         if response["status"] == "OK" && response["signResult"].present?
-          signed_document = Base64.decode64(response["signResult"])
+          begin
+            signed_document = Base64.strict_decode64(response["signResult"].gsub(/\s+/, ""))
+            return reject_signer(vote, current_candidacy, :signer_document_mismatch) unless ValidSignador::DocumentNumberComparison.match?(signed_document)
+          rescue ArgumentError, ValidSignador::DocumentNumberComparison::InvalidDocument => e
+            Rails.logger.warn("Unable to compare signer document number: #{e.class}")
+            return reject_signer(vote, current_candidacy, :signer_document_unavailable)
+          end
+
           vote.update!(encrypted_xml_doc_signed: Decidim::SignatureCollection::DataEncryptor.new(secret: Rails.application.secret_key_base).encrypt(signed_document))
 
           grant_download_for_signing_session(vote)
@@ -46,6 +53,12 @@ module ValidSignador
       return unless process_state[:token] == vote.signador_token && process_state[:candidacy_id] == vote.candidacy.id
 
       session[:downloadable_candidacy_vote_id] = vote.id
+    end
+
+    def reject_signer(vote, candidacy, reason)
+      discard_unsigned_vote(vote)
+      flash[:alert] = I18n.t("decidim.signature_collection.candidacy_votes.#{reason}")
+      redirect_to Decidim::SignatureCollection::Engine.routes.url_helpers.fill_personal_data_candidacy_signatures_path(candidacy)
     end
 
     def fetch_signature(token)

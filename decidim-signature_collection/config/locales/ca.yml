@@ -519,6 +519,8 @@ ca:
           success_html: Enhorabona! Has signat la candidatura <strong> %{title}</strong> correctament.
         invalid_vote: La signatura no s'ha trobat o ja no és vàlida.
         missing_signature: No s'ha rebut la signatura.
+        signer_document_mismatch: El document del certificat no coincideix amb el document indicat al formulari.
+        signer_document_unavailable: No s'han pogut comparar els documents del certificat i del formulari.
         sign_description: "Signatura electrònica de la candidatura '%{title}'"
         signature_error: "Error obtenint la signatura: %{message}"
         personal_data:
