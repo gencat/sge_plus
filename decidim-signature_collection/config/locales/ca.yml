@@ -509,6 +509,8 @@ ca:
           help: Si us plau, omple els següents camps amb les teves dades personals per signar la candidatura.
         finish:
           back_to_candidacy: Torna a la candidatura
+          download_signature: Descarrega la teva signatura (XML)
+          download_unavailable: No es pot descarregar la signatura en aquesta sessió.
       candidacy_votes:
         create:
           error: S'ha produït un error en signar la candidatura.

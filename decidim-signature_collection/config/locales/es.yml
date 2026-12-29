@@ -510,6 +510,8 @@ es:
           help: Por favor, rellena los siguientes campos con tus datos personales para firmar la candidatura.
         finish:
           back_to_candidacy: Volver a la candidatura
+          download_signature: Descarga tu firma (XML)
+          download_unavailable: No se puede descargar la firma en esta sesión.
       candidacy_votes:
         create:
           error: Se ha producido un error al firmar la candidatura.

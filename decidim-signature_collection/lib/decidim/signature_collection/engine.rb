@@ -47,6 +47,7 @@ module Decidim
               get :fill_personal_data
               put :fill_personal_data, to: "candidacy_signatures#store_personal_data"
               get :finish
+              get :download
               put :finish, to: "candidacy_signatures#store_finish"
             end
           end
