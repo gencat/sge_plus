@@ -2,9 +2,11 @@
 
 set -e
 
+export BUNDLE_WITH=full_decidim
 bundle check || bundle install --jobs 20 --retry 5
+unset BUNDLE_WITH
 
-bin/rails decidim:upgrade db:migrate
+bin/full_decidim db:migrate
 
 if ! gem list foreman -i --silent; then
   echo "Installing foreman..."

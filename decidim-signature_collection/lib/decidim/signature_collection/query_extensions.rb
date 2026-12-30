@@ -5,12 +5,37 @@ module Decidim
     # This module's job is to extend the API with custom fields related to
     # decidim-signature_collection.
     module QueryExtensions
+      class CandidacyInputFilter < Decidim::Core::BaseInputFilter
+        include Decidim::Core::HasPublishableInputFilter
+
+        graphql_name "ParticipatoryProcessFilter"
+      end
+
+      class CandidacyInputSort < Decidim::Core::BaseInputSort
+        include Decidim::Core::HasPublishableInputSort
+
+        graphql_name "ParticipatoryProcessSort"
+        argument :id, GraphQL::Types::String, "Sort by ID, valid values are ASC or DESC", required: false
+        argument :start_date, GraphQL::Types::String, "Sort by starting date, valid values are ASC or DESC", required: false
+      end
+
       # Public: Extends a type with `decidim-candidacies`'s fields.
       #
       # type - A GraphQL::BaseType to extend.
       #
       # Returns nothing.
       def self.included(type)
+        filter_type = if defined?(Decidim::ParticipatoryProcesses)
+                        Decidim::ParticipatoryProcesses::ParticipatoryProcessInputFilter
+                      else
+                        CandidacyInputFilter
+                      end
+        sort_type = if defined?(Decidim::ParticipatoryProcesses)
+                      Decidim::ParticipatoryProcesses::ParticipatoryProcessInputSort
+                    else
+                      CandidacyInputSort
+                    end
+
         type.field :candidacies_types, [CandidacyApiType], null: false do
           description "Lists all candidacy types"
         end
@@ -23,8 +48,8 @@ module Decidim
                    [Decidim::SignatureCollection::CandidacyType],
                    null: true,
                    description: "Lists all candidacies" do
-          argument :filter, Decidim::ParticipatoryProcesses::ParticipatoryProcessInputFilter, "This argument lets you filter the results", required: false
-          argument :order, Decidim::ParticipatoryProcesses::ParticipatoryProcessInputSort, "This argument lets you order the results", required: false
+          argument :filter, filter_type, "This argument lets you filter the results", required: false
+          argument :order, sort_type, "This argument lets you order the results", required: false
         end
 
         type.field :candidacy,

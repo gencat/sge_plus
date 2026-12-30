@@ -112,11 +112,13 @@ RUN cp docker/example.env .env
 RUN cp config/puma.example.rb config/puma.rb
 RUN bundle config --without development test \
  && bundle config set deployment 'true' \
- && bundle install --jobs=10
+ && BUNDLE_WITH=full_decidim bundle install --jobs=10
 
 # ##############################
 # # Build app
 # ##############################
+# Assets and API docs are built without the optional `full_decidim` group, so
+# they only include the Decidim modules declared in the Gemfile.
 ENV DISABLE_SPRING=1
 RUN RAILS_ENV=production SECRET_KEY_BASE=WHATEVER DATABASE_URL=postgresql://localhost/dummy DOCKER=1 bundle exec rake shakapacker:clobber shakapacker:compile
 # API docs (/api/docs) are static files generated from the GraphQL schema, so
