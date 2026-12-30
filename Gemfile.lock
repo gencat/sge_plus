@@ -1,13 +1,3 @@
-GIT
-  remote: https://github.com/gencat/decidim-module-idcat_mobil
-  revision: 81167510989f1a7aa8a05a51d80e6a216585d384
-  branch: feat/with_certificate
-  specs:
-    decidim-idcat_mobil (0.10.0)
-      decidim (>= 0.31.8)
-      decidim-core (>= 0.31.8)
-      omniauth-idcat_mobil (~> 0.7.0)
-
 PATH
   remote: decidim-signature_collection
   specs:

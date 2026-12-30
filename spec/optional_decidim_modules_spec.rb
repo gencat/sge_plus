@@ -41,6 +41,15 @@ RSpec.describe "Signature collection without optional Decidim modules" do # rubo
     expect(helper.menu_highlighted_participatory_process).to be_nil
   end
 
+  it "renders the CSV census workflow icon without the meetings module" do
+    view = ActionView::Base.empty
+    view.extend(Decidim::LayoutHelper)
+    allow(view).to receive(:asset_pack_path).and_return("/icons.svg")
+    icon = Decidim::Verifications.find_workflow_manifest(:csv_census).icon
+
+    expect(view.icon(icon)).to include("#ri-community-line")
+  end
+
   it "keeps the existing GraphQL filter and sort types" do
     arguments = Decidim::Api::QueryType.fields.fetch("candidacies").arguments
 
