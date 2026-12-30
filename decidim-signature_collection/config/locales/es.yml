@@ -99,13 +99,13 @@ es:
               parliament_of_catalonia: Parlamento de Cataluña
               municipal: Elecciones municipales
     models:
-      decidim/candidacy:
-        one: Iniciativa
+      decidim/signature_collection/candidacy:
+        one: Candidatura
         other: Candidaturas
-      decidim/candidacy_comittee:
-        one: Comité
-        other: Comités
-      decidim/candidacy_vote:
+      decidim/signature_collection/candidacies_committee_member:
+        one: Miembro del comité
+        other: Miembros del comité
+      decidim/signature_collection/candidacies_vote:
         one: Firma
         other: Firmas
   decidim:
@@ -258,8 +258,14 @@ es:
         answer: Responder
       admin:
         actions:
+          cannot_answer: No se puede responder a esta candidatura
+          confirm_destroy: Confirmar eliminación
+          destroy: Borrar
+          edit: Editar
           export_all: Exportar todo
           export_selection: Exportar selección
+          publish: Publicar
+          unpublish: Despublicar
         answers:
           edit:
             answer: Responder
@@ -376,6 +382,9 @@ es:
             options: Opciones
           candidacy_type_scopes:
             title: Ámbitos del tipo de candidatura
+          index:
+            published: Publicado
+            unpublished: Despublicado
           new:
             create: Crear
             title: Nuevo tipo de candidatura

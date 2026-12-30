@@ -55,7 +55,7 @@
                     <li class="dropdown__item">
                       <%= link_to decidim_admin_candidacies.edit_candidacy_path(candidacy.to_param), class: "dropdown__button" do %>
                         <%= icon "pencil-line" %>
-                        <%= t("actions.edit", scope: "decidim.admin") %>
+                        <%= t("actions.edit", scope: "decidim.signature_collection.admin") %>
                       <% end %>
                     </li>
                   <% end %>
@@ -72,7 +72,7 @@
                   <% else %>
                     <li class="dropdown__item">
                       <div class="dropdown__button-disabled">
-                        <%= with_tooltip(t("actions.cannot_answer", scope: "decidim.admin"), class: :left) do %>
+                        <%= with_tooltip(t("actions.cannot_answer", scope: "decidim.signature_collection.admin"), class: :left) do %>
                           <%= icon "chat-1-line", class: "text-gray" %>
                           <span><%= t("actions.answer", scope: "decidim.candidacies") %></span>
                         <% end %>

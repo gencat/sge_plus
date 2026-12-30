@@ -16,7 +16,7 @@
       <%= f.submit t("update", scope: "decidim.signature_collection.edit"), class: "button button__sm md:button__lg button__secondary" if allowed_to? :update, :candidacy, candidacy: current_candidacy %>
 
       <% if allowed_to? :publish, :candidacy, candidacy: current_candidacy %>
-        <%= link_to t("actions.publish", scope: "decidim.admin"),
+        <%= link_to t("actions.publish", scope: "decidim.signature_collection.admin"),
                     publish_candidacy_path(current_candidacy),
                     method: :post,
                     class: "button button__sm md:button__lg button__secondary",
@@ -24,7 +24,7 @@
       <% end %>
 
       <% if allowed_to? :unpublish, :candidacy, candidacy: current_candidacy %>
-        <%= link_to t("actions.unpublish", scope: "decidim.admin"),
+        <%= link_to t("actions.unpublish", scope: "decidim.signature_collection.admin"),
                     unpublish_candidacy_path(current_candidacy),
                     method: :delete,
                     class: "button button__sm md:button__lg button__secondary",

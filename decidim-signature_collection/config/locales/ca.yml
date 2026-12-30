@@ -99,13 +99,13 @@ ca:
               parliament_of_catalonia: Parlament de Catalunya
               municipal: Eleccions municipals
     models:
-      decidim/candidacy:
-        one: Iniciativa
+      decidim/signature_collection/candidacy:
+        one: Candidatura
         other: Candidatures
-      decidim/candidacy_comittee:
-        one: Comitè
-        other: Comitès
-      decidim/candidacy_vote:
+      decidim/signature_collection/candidacies_committee_member:
+        one: Membre del comitè
+        other: Membres del comitè
+      decidim/signature_collection/candidacies_vote:
         one: Signatura
         other: Signatures
   decidim:
@@ -199,7 +199,7 @@ ca:
         answer: Resposta
     download_your_data:
       show:
-        candidacies: Exportar les candidatures
+        candidacies: Exporta les candidatures
     events:
       milestone_completed:
         affected_user:
@@ -258,8 +258,14 @@ ca:
         answer: Resposta
       admin:
         actions:
-          export_all: Exportar tot
-          export_selection: Exportar selecció
+          cannot_answer: No es pot respondre a aquesta candidatura
+          confirm_destroy: Confirma l'eliminació
+          destroy: Suprimeix
+          edit: Edita
+          export_all: Exporta-ho tot
+          export_selection: Exporta la selecció
+          publish: Publica
+          unpublish: Despublica
         answers:
           edit:
             answer: Resposta
@@ -307,11 +313,11 @@ ca:
             discard: Descarta la candidatura
             export_pdf_signatures: Exporta PDF de signatures
             export_xml_signatures: Exporta XML de signatures
-            export_csv_votes: Exportar CSV de signatures
+            export_csv_votes: Exporta el CSV de signatures
             reject: Rebutja la candidatura
-            send_to_technical_validation: Enviar a validació tècnica
+            send_to_technical_validation: Envia a validació tècnica
             success: La candidatura s'ha enviat a validació tècnica.
-            update: Actualitzar
+            update: Actualitza
           form:
             attachments_title: Adjunts
             settings: Configuració
@@ -335,7 +341,7 @@ ca:
             success: La candidatura s'ha actualitzat correctament.
         candidacies_settings:
           edit:
-            update: Actualitzar
+            update: Actualitza
           form:
             comments: Més comentades
             date: Més recents
@@ -374,7 +380,10 @@ ca:
             only_global_scope_enabled_help_html: Marca aquesta casella si has habilitat "Activar signatures per subàmbit" i vas configurar l'àmbit global com l'àmbit principal. En habilitar aquesta casella, la selecció del tipus de candidatura s'ometrà en l'assistent de creació de candidatures. Per a més informació sobre com funciona aquesta configuració, consulta la <a href="https://docs.decidim.org/en/admin/spaces/candidacies/" target="_blank">documentació sobre l'administració de candidatures</a>.
             options: Opcions
           candidacy_type_scopes:
-            title: Àmbits del tipus de candidatura
+            title: Àmbits del tipus d'candidatura
+          index:
+            published: Publicat
+            unpublished: Despublicat
           new:
             create: Crear
             title: Nou tipus de candidatura
@@ -436,9 +445,9 @@ ca:
           back_to_candidacies: Torna a candidatures
           callout_text: Enhorabona! El tràmit s'ha iniciat correctament. Recorda que has d'enviar la candidatura a <b>Validació Tècnica</b> per iniciar la recollida de signatures.
           confirm: Estàs a punt d’enviar la candidatura per a revisió i publicació. Un cop publicada no la podràs editar.
-          edit_my_candidacy: Editar candidatura
+          edit_my_candidacy: Edita candidatura
           more_information: "(Més informació)"
-          send_my_candidacy: Enviar candidatura a validació tècnica
+          send_my_candidacy: Envia candidatura a validació tècnica
         finish_help:
           publish_helper_text: Encara pots revisar i editar la informació de la candidatura. Un cop l'enviïs a validaciò tècnica ja no es podrà modificar. Recorda que, previ a l’inici de la recollida de signatures, cal que, en el cas d’eleccions a Parlament, comuniqueu a la junta electoral competent el sistema de signatura electrònica que s’utilitza; i en el cas d’eleccions municipals, verifiqueu que l’ajuntament reconegui com a vàlid aquest sistema de recollida de signatures electròniques.
         previous_form:
@@ -464,10 +473,10 @@ ca:
         discard: Descarta la candidatura
         export_pdf_signatures: Exporta PDF de signatures
         export_xml_signatures: Exporta XML de signatures
-        export_csv_votes: Exportar CSV de signatures
+        export_csv_votes: Exporta el CSV de signatures
         reject: Rebutja la candidatura
-        title: Editar candidatura
-        update: Actualitzar
+        title: Edita candidatura
+        update: Actualitza
       events:
         approve_membership_request:
           email_intro: "%{author_nickname} ha acceptat la teva sol·licitud per formar part de la comissió promotora de la candidatura %{resource_title}."
@@ -499,7 +508,7 @@ ca:
         add_image: Afegir imatge
         attachment_legend: Afegir un document o una imatge
         edit_attachments: Edita els fitxers adjunts
-        edit_image: Editar imatge
+        edit_image: Edita imatge
         image_legend: "(Opcional) Afegeix una imatge"
       index:
         uninitialized: Les candidatures no han estat configurades encara des de l'administració.
@@ -590,14 +599,14 @@ ca:
           area: Àrea
           before_send_to_technical_validation_announcement: 'Abans d''enviar la teva candidatura a validació tècnica, has d''afegir %{count} membres més a la comissió promotora.<br/><br/>Comparteix aquest enllaç amb les persones que vulguis que siguin part de la comissió: %{href}'
           confirm: Estàs a punt d’enviar la candidatura per a revisió i publicació. Un cop publicada no la podràs editar.
-          edit: Editar
-          export_signatures: Exportar signatures
+          edit: Edita
+          export_signatures: Exporta les signatures
           candidacy_actions: Accions de la comissió promotora
           candidacy_data: Dades sobre la candidatura
           minimum_signing_age: Edat mínima per signar
           scope: Àmbit
-          send_to_technical_validation: Enviar a validació tècnica
-          send_to_technical_validation_announcement: Si tot sembla correcte, fes clic a "Enviar a validació tècnica" perquè una administradora revisi i publiqui la teva candidatura
+          send_to_technical_validation: Envia a validació tècnica
+          send_to_technical_validation_announcement: Si tot sembla correcte, fes clic a "Envia a validació tècnica" perquè una administradora revisi i publiqui la teva candidatura
           signature_collection: Signatures recollides
           signature_period:
             label: Període de signatures

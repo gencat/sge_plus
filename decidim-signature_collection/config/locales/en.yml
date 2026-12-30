@@ -99,13 +99,13 @@ en:
               parliament_of_catalonia: Parliament of Catalonia
               municipal: Municipal elections
     models:
-      decidim/candidacy:
+      decidim/signature_collection/candidacy:
         one: Candidacy
         other: Candidacies
-      decidim/candidacy_comittee:
-        one: Comittee
-        other: Comittees
-      decidim/candidacy_vote:
+      decidim/signature_collection/candidacies_committee_member:
+        one: Committee member
+        other: Committee members
+      decidim/signature_collection/candidacies_vote:
         one: Signature
         other: Signatures
   decidim:
@@ -258,8 +258,14 @@ en:
         answer: Answer
       admin:
         actions:
+          cannot_answer: Cannot answer this candidacy
+          confirm_destroy: Confirm delete
+          destroy: Delete
+          edit: Edit
           export_all: Export all
           export_selection: Export selection
+          publish: Publish
+          unpublish: Unpublish
         answers:
           edit:
             answer: Answer
@@ -375,6 +381,9 @@ en:
             options: Options
           candidacy_type_scopes:
             title: Scopes for the candidacy type
+          index:
+            published: Published
+            unpublished: Unpublished
           new:
             create: Create
             title: New candidacy type

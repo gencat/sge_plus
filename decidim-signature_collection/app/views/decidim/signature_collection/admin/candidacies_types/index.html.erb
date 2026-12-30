@@ -31,9 +31,9 @@
           <td data-label="<%= t("models.candidacies_types.fields.created_at", scope: "decidim.admin") %>"><%= l candidacy_type.created_at, format: :short %></td>
           <td data-label="<%= t("models.candidacies_types.fields.published", scope: "decidim.admin") %>">
             <% if candidacy_type.published %>
-              <span class="label success !text-sm"><%= t("participatory_processes.index.published", scope: "decidim.admin") %></span>
+              <span class="label success !text-sm"><%= t("candidacies_types.index.published", scope: "decidim.signature_collection.admin") %></span>
             <% else %>
-              <span class="label alert !text-sm"><%= t("participatory_processes.index.unpublished", scope: "decidim.admin") %></span>
+              <span class="label alert !text-sm"><%= t("candidacies_types.index.unpublished", scope: "decidim.signature_collection.admin") %></span>
             <% end %>
           </td>
           <td class="table-list__actions" data-label="<%= t("candidacies_type.actions.title", scope: "decidim.resources") %>">
@@ -60,9 +60,9 @@
                   <hr>
 
                   <li class="dropdown__item">
-                    <%= link_to candidacy_type, method: :delete, data: { confirm: t("actions.confirm_destroy", scope: "decidim.admin") }, class: "dropdown__button" do %>
+                    <%= link_to candidacy_type, method: :delete, data: { confirm: t("actions.confirm_destroy", scope: "decidim.signature_collection.admin") }, class: "dropdown__button" do %>
                       <%= icon "delete-bin-line" %>
-                      <%= t("actions.destroy", scope: "decidim.admin") %>
+                      <%= t("actions.destroy", scope: "decidim.signature_collection.admin") %>
                     <% end %>
                   </li>
                 <% end %>

@@ -1,0 +1,27 @@
+---
+oc:
+  activerecord:
+    models:
+      decidim/signature_collection/candidacy:
+        one: Candidatura
+        other: Candidatures
+      decidim/signature_collection/candidacies_committee_member:
+        one: Membre deth comitat
+        other: Membres deth comitat
+      decidim/signature_collection/candidacies_vote:
+        one: Signatura
+        other: Signatures
+  decidim:
+    signature_collection:
+      admin:
+        actions:
+          cannot_answer: Non se pòt respóner a aguesta candidatura
+          confirm_destroy: Confirmar era supression
+          destroy: Suprimir
+          edit: Editar
+          publish: Publicar
+          unpublish: Despublicar
+        candidacies_types:
+          index:
+            published: Publicat
+            unpublished: Despublicat
