@@ -39,7 +39,7 @@ jobs:
             ${{ runner.OS }}-rubydeps-
             ${{ runner.OS }}-
 
-      - name: Set bundle local config configvendor/bundle path
+      - name: Set bundle local config path to vendor/bundle
         run: bundle config set --local path 'vendor/bundle'
 
       - name: Install Ruby deps
