@@ -23,7 +23,7 @@ module Decidim
 
           candidacy = create_candidacy!(state:)
 
-          create_candidacy_votes!(candidacy:) if %w(published rejected accepted).include? state
+          create_candidacy_votes!(candidacy:) if %w(open rejected accepted).include? state
 
           Decidim::Comments::Seed.comments_for(candidacy)
 
@@ -46,6 +46,8 @@ module Decidim
           title: Decidim::Faker::Localized.sentence(word_count: 5),
           description: Decidim::Faker::Localized.sentence(word_count: 25),
           organization:,
+          signature_period_start: 7.days.ago,
+          signature_period_end: 7.days.from_now,
           banner_image: ::Faker::Boolean.boolean(true_ratio: 0.5) ? banner_image : nil # Keep after organization
         )
       end
@@ -60,7 +62,7 @@ module Decidim
       end
 
       def create_candidacy!(state:)
-        published_at = %w(published rejected accepted).include?(state) ? 7.days.ago : nil
+        published_at = %w(open rejected accepted).include?(state) ? 7.days.ago : nil
 
         params = {
           title: Decidim::Faker::Localized.sentence(word_count: 3),
@@ -89,12 +91,17 @@ module Decidim
       end
 
       def create_candidacy_votes!(candidacy:)
-        users = []
+        encryptor = Decidim::SignatureCollection::DataEncryptor.new(secret: Rails.application.secret_key_base)
+
         rand(50).times do
-          author = (Decidim::User.all - users).sample
-          candidacy.votes.create!(author:, scope: candidacy.scope, hash_id: SecureRandom.hex)
-          users << author
+          candidacy.votes.create!(
+            hash_id: SecureRandom.hex,
+            filename: "seeded-demo-signature.xml",
+            encrypted_xml_doc_signed: encryptor.encrypt("<signed-document>Seed data</signed-document>")
+          )
         end
+
+        candidacy.update_online_votes_counters
       end
 
       def create_component!(candidacy:, component_name:)

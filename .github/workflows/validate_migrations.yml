@@ -34,6 +34,8 @@ jobs:
       DB_PASSWORD: postgres
       DB_HOST: localhost
       SECRET_KEY_BASE: "secret_key_base"
+      # Validate migrations of every Decidim module, not only the ones loaded by the app
+      BUNDLE_WITH: full_decidim
 
     steps:
       - uses: actions/checkout@v4
@@ -64,4 +66,4 @@ jobs:
           command: bundle install --jobs 4 --retry 3
 
       - name: Run specs
-        run: bin/rails cdtb:upgrades:validate_migrations
+        run: bin/full_decidim cdtb:upgrades:validate_migrations

@@ -14,6 +14,23 @@ bin/rails db:create db:schema:load
 bin/rails db:seed
 bin/dev
 ```
+
+### Decidim modules
+
+The application only loads the Decidim modules declared in the `Gemfile`, but the
+database keeps the tables of every Decidim module. Migrations and upgrades of those
+modules need all of them loaded, which is done through the optional
+`full_decidim` Gemfile group and the `bin/full_decidim` wrapper:
+
+```bash
+bin/full_decidim db:migrate
+bin/full_decidim decidim:upgrade
+```
+
+Everything else (server, jobs, scheduled tasks, seeds, assets and API docs) must run
+without it. After an upgrade, regenerate the API docs so they only contain the
+loaded modules: `bin/rails decidim_api:generate_docs`.
+
 ## Testing
 
 Run `bin/rake decidim:generate_external_test_app` to generate a dummy application to test both the application and the modules.

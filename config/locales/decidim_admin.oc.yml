@@ -1,0 +1,24 @@
+# decidim-admin uses these keys but only defines them in gems not loaded here
+# (e.g. decidim-participatory_processes).
+---
+oc:
+  decidim:
+    admin:
+      actions:
+        confirm_destroy: Confirmar era supression
+        destroy: Suprimir
+        edit: Editar
+        preview: Previsualizar
+        publish: Publicar
+        resend_invitation: Tornar a mandar era invitacion
+        unpublish: Despublicar
+      models:
+        user:
+          fields:
+            invitation_accepted_at: Invitacion acceptada eth
+            invitation_sent_at: Invitacion mandada eth
+            published: Publicats
+      users:
+        resend_invitation:
+          error: I a auut un problèma en tornar a mandar era invitacion.
+          success: Invitacion tornada a mandar corrèctament.

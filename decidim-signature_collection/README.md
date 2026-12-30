@@ -34,6 +34,12 @@ bundle exec rails decidim_signature_collection:install:migrations
 bundle exec rails db:migrate
 ```
 
+## Testing
+
+Run `bundle exec rake test_app` from this directory to generate the test app.
+It retains the demo authorization handlers but removes demo files for optional
+Decidim modules that this module does not depend on.
+
 ## Database
 
 The database requires the extension pg_trgm enabled. Contact your DBA to enable it.

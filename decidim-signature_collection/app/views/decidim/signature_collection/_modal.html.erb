@@ -9,7 +9,7 @@
   <div data-dialog-actions>
     <%= link_to t(".not_authorized.authorizations_page"), decidim_verifications.authorizations_path(redirect_url: create_candidacy_url(:select_candidacy_type)), class: "button button__sm md:button__lg button__secondary" %>
     <button data-dialog-close="not-authorized-modal" class="button button__sm md:button__lg button__secondary">
-      <%= t("ok", scope: "decidim.budgets.projects.budget_excess") %>
+      <%= t("ok", scope: "decidim.shared.confirm_modal") %>
     </button>
   </div>
 <% end %>

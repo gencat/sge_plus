@@ -39,6 +39,10 @@ jobs:
       DB_HOST: localhost
       SECRET_KEY_BASE: "secret_key_base"
       DECIDIM_AVAILABLE_LOCALES: "en,ca,es,oc"
+      # Decidim's core test factories need every Decidim module, so specs run
+      # with the optional `full_decidim` Gemfile group loaded.
+      BUNDLE_WITH: full_decidim
+      RAILS_GROUPS: full_decidim
 
     steps:
       - name: Wait for Postgres
@@ -105,7 +109,9 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
       - run: npm install
-      - run: bundle exec rake db:test:prepare
-        name: Setup database
-      - run: bundle exec rspec
-        name: Run specs
+      - name: Setup database
+        run: bundle exec rake db:test:prepare
+      - name: Run specs
+        run: bundle exec rspec --exclude-pattern spec/optional_decidim_modules_spec.rb
+      - name: Run specs without the optional Decidim modules
+        run: env -u BUNDLE_WITH -u RAILS_GROUPS bundle exec rspec spec/optional_decidim_modules_spec.rb
